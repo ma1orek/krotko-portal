@@ -1,0 +1,6 @@
+_site/
+_pobrane/
+__pycache__/
+narzedzia/lokalne.json
+narzedzia/_zasoby/*.ttf
+.claude/

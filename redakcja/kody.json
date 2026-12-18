@@ -1,0 +1,30 @@
+{
+ "kody": {
+  "S01": "m4JYA5Wq6cA",
+  "S02": "45S73vRhbwY",
+  "S03": "kHwgf1d53dI",
+  "D01": "A_8eSkfSnWY",
+  "H01": "W2EQBc9wS4I",
+  "H02": "9ji0x8MKe8w",
+  "H03": "FCGyF6A9WlE",
+  "H04": "QcUU08we2X8",
+  "N01": "Swe3ke4CRO8",
+  "N02": "vY0C0TztAkg",
+  "N03": "ZWSV-lYot1g",
+  "N04": "TqbUGe3k3hU",
+  "N05": "8RNnNJ7MZio",
+  "N11": "nurHfhUoWt0",
+  "N12": "vkXNsv3gC3A",
+  "N13": "ttLb0a4JO9A"
+ },
+ "stare_filmy": {
+  "polska-i-g20": "S01",
+  "ceny-rosna-i-spadaja": "S02",
+  "srednia-pensja": "S03",
+  "piec-wyplat": "D01",
+  "milion-zlotych": "H01",
+  "zaginione-dni": "H02",
+  "czas-warszawski": "H03",
+  "gdzie-sie-podzialy-cztery-zera": "H04"
+ }
+}

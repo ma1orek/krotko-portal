@@ -1,0 +1,93 @@
+{
+ "hero": {
+  "alt": "Ziemia i świetlisty dysk wokół czarnej dziury",
+  "autor": "Ilustracja eksperymentu myślowego. Krótko, wygenerowano z pomocą AI.",
+  "licencja": "",
+  "licencja_url": "",
+  "zrodlo": ""
+ },
+ "denom": {
+  "alt": "Licznik na mechanicznym urządzeniu pokazuje milion",
+  "autor": "Ilustracja symboliczna. Krótko, wygenerowano z pomocą AI.",
+  "licencja": "",
+  "licencja_url": "",
+  "zrodlo": ""
+ },
+ "wage": {
+  "alt": "Pięć stosów monet na czerwonym tle",
+  "autor": "Ilustracja symboliczna. Krótko, wygenerowano z pomocą AI.",
+  "licencja": "",
+  "licencja_url": "",
+  "zrodlo": ""
+ },
+ "flag": {
+  "alt": "Polska flaga na tle nieba",
+  "autor": "freestocks.org",
+  "licencja": "CC0",
+  "licencja_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "zrodlo": "https://commons.wikimedia.org/wiki/File:Polish_flag_(28078895493).jpg"
+ },
+ "warsaw": {
+  "alt": "Warszawa, ulica Krakowskie Przedmieście około 1910 roku",
+  "autor": "Jan Raczyński",
+  "licencja": "PD",
+  "licencja_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "zrodlo": "https://commons.wikimedia.org/wiki/File:Ulica_Krakowskie_Przedmieście_Warszawa_1910.jpg"
+ },
+ "ceny": {
+  "alt": "Stoisko z warzywami i owocami w amerykańskim supermarkecie",
+  "autor": "Coolcaesar",
+  "licencja": "CC BY-SA 3.0",
+  "licencja_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "zrodlo": "https://commons.wikimedia.org/wiki/File:Walmartsupercenterproducesection.jpg"
+ },
+ "teleport": {
+  "alt": "Rozszczepienie niebieskiej wiązki światła w pryzmatach",
+  "autor": "Nikk",
+  "licencja": "CC BY 2.0",
+  "licencja_url": "https://creativecommons.org/licenses/by/2.0/",
+  "zrodlo": "https://commons.wikimedia.org/wiki/File:Beam_splitting_prisms_with_blue_laser.jpg"
+ },
+ "time": {
+  "alt": "Zegar na stacji Warszawa Zachodnia w 2019 roku",
+  "autor": "Cybularny",
+  "licencja": "CC0",
+  "licencja_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "zrodlo": "https://commons.wikimedia.org/wiki/File:2019_Warszawa_Zachodnia,_zegar.jpg"
+ },
+ "papal": {
+  "alt": "Pierwsza strona dokumentu o reformie kalendarza",
+  "autor": "Grzegorz XIII, Inter gravissimas, 1582",
+  "licencja": "PD",
+  "licencja_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "zrodlo": "https://commons.wikimedia.org/wiki/File:Inter_gravissimas.jpg"
+ },
+ "plane": {
+  "alt": "Zachód słońca za skrzydłem samolotu",
+  "autor": "Raffaello Tesi (Rutja76)",
+  "licencja": "CC BY-SA 3.0",
+  "licencja_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "zrodlo": "https://commons.wikimedia.org/wiki/File:Plane_wing_at_sunset.jpg"
+ },
+ "astro": {
+  "alt": "Bruce McCandless II w przestrzeni kosmicznej",
+  "autor": "NASA, opracowanie Askeuhd",
+  "licencja": "CC BY-SA 4.0",
+  "licencja_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "zrodlo": "https://commons.wikimedia.org/wiki/File:STS41B-35-1613_-_Bruce_McCandless_II_during_EVA_(Retouched)_(cropped).jpg"
+ },
+ "sun": {
+  "alt": "Rozbłysk słoneczny z 23 października 2024 r.",
+  "autor": "NASA’s Scientific Visualization Studio, eMITS/Scott Wiessinger, Telophase/Miles S. Hatfield",
+  "licencja": "PD",
+  "licencja_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "zrodlo": "https://commons.wikimedia.org/wiki/File:Sun_Releases_Strong_Solar_Flare_on_October_23,_2024_(SVS14709_-_SDO_X3pt3_10-23-2024_0342_131-304).jpg"
+ },
+ "dice": {
+  "alt": "Świecąca kość dwudziestościenna",
+  "autor": "Dark Elf Dice",
+  "licencja": "CC BY-SA 4.0",
+  "licencja_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "zrodlo": "https://commons.wikimedia.org/wiki/File:Glow_In_The_Dark_D20_Dice.jpg"
+ }
+}
