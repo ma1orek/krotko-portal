@@ -1,6 +1,8 @@
 # Pełna aktualizacja portalu krotko.co z komputera Bartosza (Harmonogram zadań Windows).
 # Pobiera wszystkie filmy, opisy i napisy z YouTube, dopasowuje artykuły z katalogów produkcji
 # i wysyła zmiany na GitHub. GitHub Actions buduje i publikuje stronę.
+$env:PYTHONIOENCODING = "utf-8"
+[Console]::OutputEncoding = [Text.Encoding]::UTF8
 $ErrorActionPreference = 'Continue'
 $repo = Split-Path -Parent $PSScriptRoot
 Set-Location $repo
