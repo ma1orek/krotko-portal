@@ -67,6 +67,24 @@ def plyta(dzial, wielkosc=''):
     return f'<span class="plyta-blok {wielkosc}"><span class="plyta">Krótko</span><span class="pasek pasek-{dzial}"></span></span>'
 
 
+HASLA = {
+    'fakty': 'Sprawdzamy, zanim uwierzysz.',
+    'historia': 'Jak żyło się przed zmianą.',
+    'nauka': 'Wielkie pytania, krótkie odpowiedzi.',
+}
+ZALETY_DZIALU = {
+    'fakty': ['Każdą liczbę porównujemy z dokumentem, ustawą albo danymi', 'Mówimy wprost, co się zgadza, a co nie', 'Linki do źródeł pod każdym filmem'],
+    'historia': ['Daty, ceny i zegary z prawdziwych dokumentów', 'Codzienność zwykłych ludzi, nie tylko wielkie bitwy', 'Krótko, a z kontekstem, którego brakuje w podręczniku'],
+    'nauka': ['Fizyka w słowach naukowców, takich jak prof. Andrzej Dragan', 'Bez wzorów na tablicy, z obrazem i przykładem', 'Pytania, o które wstyd było zapytać na lekcji'],
+}
+ZALETY = [
+    ('fakty', 'Minuta zamiast godziny', 'Jeden temat i jedna odpowiedź. Bez długich wstępów i lania wody.'),
+    ('historia', 'Źródła pod każdym filmem', 'Podajemy dokumenty, dane i badania, z których korzystamy. Sprawdzisz je w dwa kliknięcia.'),
+    ('nauka', 'Nowe filmy od razu', 'Strona sama pobiera każdy nowy film z naszych kanałów i dokłada do niego artykuł.'),
+    ('wszystkie', 'Za darmo i bez konta', 'Oglądasz od razu. Odtwarzacz YouTube włącza się dopiero, gdy klikniesz.'),
+]
+
+
 NAWIGACJA = [('fakty', 'Fakty'), ('historia', 'Historia'), ('nauka', 'Nauka'), ('filmy', 'Filmy')]
 
 
@@ -74,9 +92,15 @@ def naglowek(aktywny):
     li = ''.join(
         f'<a href="{u("/" + k + "/")}" class="nav-{k}{" jest" if k == aktywny else ""}"'
         f'{" aria-current=page" if k == aktywny else ""}>{n}</a>' for k, n in NAWIGACJA)
+    kan = ''.join(
+        f'<a href="https://www.youtube.com/{v["uchwyt"]}?sub_confirmation=1" rel="noopener" class="sub-{k}">'
+        f'<span class="kw kw-{k}"></span><span><b>{v["nazwa"]} Krótko</b><small>{esc(HASLA[k])}</small></span></a>'
+        for k, v in DZIALY.items())
     return (f'<a class="pomin" href="#tresc">Przejdź do treści</a>'
             f'<header class="gora"><div class="gora-w">{logo(aktywny if aktywny in DZIALY else None)}'
-            f'<nav aria-label="Działy">{li}</nav></div></header>')
+            f'<nav aria-label="Działy">{li}</nav>'
+            f'<details class="sub"><summary>{IK["yt"]}<span>Subskrybuj</span></summary>'
+            f'<div class="sub-lista"><p>Wybierz kanał na YouTube</p>{kan}</div></details></div></header>')
 
 
 def stopka():
@@ -128,6 +152,7 @@ def strona(sciezka, tytul, opis, tresc, aktywny=None, obraz=None, typ='website',
 <main id="tresc">{tresc}</main>
 {stopka()}
 <script src="{u('/krotko.js')}?v={WERSJA}" defer></script>
+{f'<script type="module" src="{u("/js/sciana.js")}?v={WERSJA}"></script>' if klasa == 'glowna' else ''}
 </body>
 </html>
 '''
@@ -135,11 +160,16 @@ def strona(sciezka, tytul, opis, tresc, aktywny=None, obraz=None, typ='website',
     if sciezka.endswith('/'):
         cel = cel / 'index.html'
     cel.parent.mkdir(parents=True, exist_ok=True)
-    cel.write_text(h, 'utf-8')
+    cel.write_text(bez_pauz(h), 'utf-8')
     MAPA.append((kanon, None))
 
 
 MAPA = []
+
+
+def bez_pauz(t):
+    """Pauzy i półpauzy z opisów YouTube zamieniamy na zwykły dywiz (zasada redakcji)."""
+    return t.replace('\u2014', '-').replace('\u2013', '-')
 
 
 # ---------- dane ----------
@@ -180,22 +210,40 @@ def nazwa(dzial):
 
 
 # ---------- karty ----------
+def wysw_txt(n):
+    n = n or 0
+    if n < 1000:
+        return ''
+    if n < 1_000_000:
+        v = n / 1000
+        s = f'{v:.1f}'.replace('.', ',') if v < 10 else f'{round(v)}'
+        return f'{s.replace(",0", "")} tys. wyświetleń'
+    return f'{n / 1_000_000:.1f}'.replace('.', ',').replace(',0', '') + ' mln wyświetleń'
+
+
+def top(lista, n):
+    return sorted(lista, key=lambda d: d.get('wyswietlenia', 0), reverse=True)[:n]
+
+
 def karta_film(d, klasa=''):
     czas = f'<span class="czas">{czas_txt(d["czas"])}</span>' if d.get('czas') else ''
     jez = '<span class="jez" title="Film po angielsku">EN</span>' if d.get('jezyk') == 'en' else ''
+    w = wysw_txt(d.get('wyswietlenia'))
     return (f'<a class="karta film {klasa}" href="{u(d["url"])}" data-typ="film" data-szukaj="{esc(d["tytul"].lower())}">'
-            f'<span class="kadr"><img src="{miniatura_url(d)}" alt="" loading="lazy" width="640" height="360">{czas}{jez}</span>'
+            f'<span class="kadr"><img src="{miniatura_url(d, "duza" in klasa)}" alt="" loading="lazy" width="640" height="360">{czas}{jez}'
+            f'<span class="graj">{IK["play"]}</span></span>'
             f'<span class="meta"><span class="dz dz-{d["dzial"]}">{nazwa(d["dzial"])}</span>'
-            f'<time datetime="{d["data"][:10]}">{data_pl(d["data"])}</time></span>'
+            f'<time datetime="{d["data"][:10]}">{data_pl(d["data"])}</time>{f"<span>{w}</span>" if w else ""}</span>'
             f'<span class="tytul">{esc(d["tytul"])}</span></a>')
 
 
 def karta_rolka(d, klasa=''):
     jez = '<span class="jez" title="Rolka po angielsku">EN</span>' if d.get('jezyk') == 'en' else ''
+    w = wysw_txt(d.get('wyswietlenia'))
     return (f'<a class="karta rolka {klasa}" href="{u(d["url"])}" data-typ="rolka" data-szukaj="{esc(d["tytul"].lower())}">'
-            f'<span class="kadr"><img src="{miniatura_url(d)}" alt="" loading="lazy" width="405" height="720">{jez}</span>'
+            f'<span class="kadr"><img src="{miniatura_url(d)}" alt="" loading="lazy" width="405" height="720">{jez}'
             f'<span class="pasek pasek-{d["dzial"]}"></span>'
-            f'<span class="tytul">{esc(d["tytul"])}</span></a>')
+            f'<span class="na-kadrze">{f"<small>{w}</small>" if w else ""}<span class="tytul">{esc(d["tytul"])}</span></span></span></a>')
 
 
 def karta(d, klasa=''):
@@ -344,12 +392,13 @@ def strona_filmu(d, filmy):
             f'<span>{T("Rolka" if d["typ"] == "rolka" else "Film", "Short" if d["typ"] == "rolka" else "Video")}</span>'
             f'<time datetime="{d["data"]}">{data_pl(d["data"])}</time>'
             + (f'<span>{czas_txt(d["czas"])}</span>' if d.get('czas') else '') + '</div>')
-    tresc = (f'<div class="art-w {"art-rolka" if d["typ"] == "rolka" else "art-film"}">'
-             f'<article class="art" lang="{d.get("jezyk", "pl")}">'
-             f'<header class="art-g">{meta}<h1>{esc(d["tytul"])}</h1></header>'
-             f'{odtwarzacz(d)}{akcje}<div class="art-tresc">{"".join(czesci)}</div></article>'
+    tresc = (f'<article class="art-strona {"art-rolka" if d["typ"] == "rolka" else "art-film"}" lang="{d.get("jezyk", "pl")}">'
+             f'<section class="kino dz-{d["dzial"]}"><div class="kino-w">{odtwarzacz(d)}'
+             f'<header class="kino-opis">{meta}<h1>{esc(d["tytul"])}</h1>{akcje}</header></div></section>'
+             f'<div class="art-w"><div class="art"><div class="art-tresc">{"".join(czesci)}</div></div>'
              f'<aside class="bok"><h2>Więcej: {k["nazwa"]} Krótko</h2>{boczne}'
-             f'<a class="wszystkie" href="{u("/" + d["dzial"] + "/")}">Wszystkie filmy i rolki działu</a></aside></div>')
+             f'<a class="wszystkie" href="{u("/" + d["dzial"] + "/")}">Wszystkie filmy i rolki działu</a></aside></div></article>'
+             + koncowka(d['dzial']))
 
     opis = opis_krotki(d, 200)
     obraz = ADRES + (d['_min_d'] or d['_min']) if d['_min'] else f"https://i.ytimg.com/vi/{d['id']}/hqdefault.jpg"
@@ -430,26 +479,36 @@ def strona_dzialu(dzial, filmy):
     ro = [d for d in moje if d['typ'] == 'rolka']
     hist = [a for a in HISTORIE if a.section == dzial]
     licz = f'{liczba(len(dl), "film", "filmy", "filmów")} i {liczba(len(ro), "rolka", "rolki", "rolek")}'
-    glowa = (f'<section class="dzial-g"><div class="w"><h1 class="lockup"><span class="slowo">{k["nazwa"]}</span>{plyta(dzial, "duza")}</h1>'
-             f'<p class="opis-dzialu">{esc(k["opis"])}</p>'
-             f'<p class="licznik">{licz} na kanale. Nowe pojawiają się tu same.</p>'
-             f'<div class="akcje"><a class="guz" href="https://www.youtube.com/{k["uchwyt"]}?sub_confirmation=1" rel="noopener">{IK["yt"]}Subskrybuj na YouTube</a>'
-             f'<a class="guz jasny" href="{k["facebook"]}" rel="noopener">{IK["fb"]}Facebook</a></div></div></section>')
+    tlo = (top(dl, 1) or top(ro, 1) or [None])[0]
+    obraz = f' style="--tlo:url({miniatura_url(tlo, True)})"' if tlo else ''
+    naj = moje[0] if moje else None
+    glowa = (f'<section class="dzial-hero"{obraz}><div class="w dzial-hero-w">'
+             f'<h1 class="lockup"><span class="slowo">{k["nazwa"]}</span>{plyta(dzial, "duza")}</h1>'
+             f'<p class="haslo">{esc(HASLA[dzial])}</p><p class="opis-dzialu">{esc(k["opis"])}</p>'
+             f'<ul class="zalety">{"".join(f"<li>{esc(z)}</li>" for z in ZALETY_DZIALU[dzial])}</ul>'
+             f'<div class="akcje"><a class="guz guz-dzial" href="https://www.youtube.com/{k["uchwyt"]}?sub_confirmation=1" rel="noopener">{IK["yt"]}Subskrybuj {k["nazwa"]} Krótko</a>'
+             + (f'<a class="guz guz-obrys" href="{u(naj["url"])}">{IK["play"]}Obejrzyj najnowszy</a>' if naj else '')
+             + f'</div><p class="licznik">{licz}. Nowe pojawiają się tu same, zaraz po publikacji na YouTube.</p></div></section>')
     bloki = []
+    hity = top([d for d in moje if d.get('wyswietlenia')], 4)
+    if len(hity) >= 4:
+        bloki.append(f'<section class="blok hity-dzialu"><div class="blok-g"><h2 class="tyt-bloku">Najchętniej oglądane</h2></div>'
+                     f'<ol class="ranking">{"".join(f"<li>{karta(d)}</li>" for d in hity)}</ol></section>')
     if dl:
-        bloki.append(f'<section class="blok" data-blok="film"><h2 class="tyt-bloku">Filmy</h2><div class="siatka-filmy">{"".join(karta_film(d) for d in dl)}</div></section>')
+        bloki.append(f'<section class="blok" data-blok="film"><div class="blok-g"><h2 class="tyt-bloku">Filmy</h2><p>Dłuższe historie, rozdział po rozdziale.</p></div><div class="siatka-filmy">{"".join(karta_film(d) for d in dl)}</div></section>')
     if ro:
-        bloki.append(f'<section class="blok" data-blok="rolka"><h2 class="tyt-bloku">Rolki</h2><div class="siatka-rolki">{"".join(karta_rolka(d) for d in ro)}</div></section>')
+        bloki.append(f'<section class="blok" data-blok="rolka"><div class="blok-g"><h2 class="tyt-bloku">Rolki</h2><p>Jeden temat, około minuty.</p></div><div class="siatka-rolki">{"".join(karta_rolka(d) for d in ro)}</div></section>')
     if not moje:
         bloki.append('<p class="pusto">Pierwsze filmy tego działu pojawią się tu zaraz po publikacji na YouTube.</p>')
     if hist:
-        bloki.append(f'<section class="blok" data-blok="tekst"><h2 class="tyt-bloku">Artykuły</h2><div class="siatka-teksty">{"".join(karta_historii(a) for a in hist)}</div></section>')
-    tresc = glowa + f'<div class="w">{filtry() if dl and ro else ""}{"".join(bloki)}</div>'
+        bloki.append(f'<section class="blok" data-blok="tekst"><div class="blok-g"><h2 class="tyt-bloku">Artykuły</h2><p>Dłużej i z grafikami, dla tych, którzy wolą czytać.</p></div><div class="siatka-teksty">{"".join(karta_historii(a) for a in hist)}</div></section>')
+    tresc = glowa + f'<div class="w dzial-tresc">{filtry() if dl and ro else ""}{"".join(bloki)}</div>' + koncowka(dzial)
     lista = {'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': f'{k["nazwa"]} Krótko',
              'description': k['opis'], 'url': f'{ADRES}/{dzial}/',
              'mainEntity': {'@type': 'ItemList', 'itemListElement': [
                  {'@type': 'ListItem', 'position': i + 1, 'url': ADRES + d['url']} for i, d in enumerate(moje[:100])]}}
-    strona(f'/{dzial}/', f'{k["nazwa"]} Krótko: filmy, rolki i artykuły', k['opis'], tresc, dzial, jsonld=[lista], tytul_pelny=True)
+    strona(f'/{dzial}/', f'{k["nazwa"]} Krótko: filmy, rolki i artykuły', k['opis'], tresc, dzial,
+           obraz=(ADRES + (tlo['_min_d'] or tlo['_min'])) if tlo and tlo['_min'] else None, jsonld=[lista], tytul_pelny=True)
 
 
 def strona_wszystkich(filmy):
@@ -466,34 +525,127 @@ def strona_wszystkich(filmy):
     strona('/filmy/', 'Wszystkie filmy i rolki', 'Filmy i rolki z kanałów Fakty Krótko, Historia Krótko i Nauka Krótko, z artykułami i źródłami.', tresc, 'filmy')
 
 
+def pytanie(t):
+    return '?' in t and not t[:t.index('?')].isupper()
+
+
+def sciana(filmy):
+    """Atlas kadrów rolek do sceny 3D na stronie głównej (jeden plik zamiast kilkudziesięciu)."""
+    from PIL import Image
+    rolki = [d for d in filmy if d['typ'] == 'rolka' and d['_min'] and d.get('jezyk') == 'pl']
+    wybor = []
+    for d in top(rolki, 16) + rolki[:16]:
+        if d not in wybor:
+            wybor.append(d)
+    wybor = wybor[:24]
+    K, W, H = 6, 240, 426
+    rz = max(1, (len(wybor) + K - 1) // K)
+    atlas = Image.new('RGB', (K * W, rz * H), 'black')
+    for i, d in enumerate(wybor):
+        im = Image.open(MINIATURY / f"{d['id']}.webp").convert('RGB').resize((W, H), Image.LANCZOS)
+        atlas.paste(im, ((i % K) * W, (i // K) * H))
+    (OUT / 'media').mkdir(exist_ok=True)
+    atlas.save(OUT / 'media' / 'sciana.webp', 'WEBP', quality=74, method=6)
+    return {'k': K, 'r': rz, 'atlas': u('/media/sciana.webp'), 'three': u('/js/three.module.min.js'),
+            'kafle': [{'u': u(d['url']), 'd': d['dzial'], 't': d['tytul']} for d in wybor]}
+
+
+def koncowka(dzial=None):
+    if dzial:
+        k = DZIALY[dzial]
+        przyciski = (f'<a class="guz guz-dzial" href="https://www.youtube.com/{k["uchwyt"]}?sub_confirmation=1" rel="noopener">{IK["yt"]}Subskrybuj {k["nazwa"]} Krótko</a>'
+                     f'<a class="guz guz-obrys" href="{k["facebook"]}" rel="noopener">{IK["fb"]}Obserwuj na Facebooku</a>')
+    else:
+        przyciski = ''.join(
+            f'<a class="guz guz-k guz-{dz}" href="https://www.youtube.com/{v["uchwyt"]}?sub_confirmation=1" rel="noopener">{IK["yt"]}{v["nazwa"]} Krótko</a>'
+            for dz, v in DZIALY.items())
+    return (f'<section class="koniec{" dz-" + dzial if dzial else ""}"><div class="w koniec-w">'
+            f'<h2>Jutro kolejne pytanie.<br>Obejrzyj je pierwszy.</h2>'
+            f'<p>Subskrypcja jest darmowa. YouTube da znać, gdy wyjdzie nowy film, a tutaj od razu pojawi się do niego artykuł.</p>'
+            f'<div class="akcje">{przyciski}</div></div></section>')
+
+
 def strona_glowna(filmy):
-    dl = [d for d in filmy if d['typ'] == 'film' and d.get('jezyk') == 'pl'] or [d for d in filmy if d['typ'] == 'film']
-    czolo = dl[0] if dl else filmy[0]
-    obok = [d for d in filmy if d is not czolo][:5]
-    rolki = [d for d in filmy if d['typ'] == 'rolka' and d.get('jezyk') == 'pl'][:14]
-    cz = (f'<section class="czolo"><div class="w czolo-w">'
-          f'<a class="czolo-glowny" href="{u(czolo["url"])}"><span class="kadr"><img src="{miniatura_url(czolo, True)}" alt="" width="1280" height="720" fetchpriority="high">'
-          f'<span class="guzik">{IK["play"]}<span class="pasek pasek-{czolo["dzial"]}"></span></span></span>'
-          f'<span class="meta"><span class="dz dz-{czolo["dzial"]}">{nazwa(czolo["dzial"])} Krótko</span><time datetime="{czolo["data"][:10]}">{data_pl(czolo["data"])}</time></span>'
-          f'<span class="tytul">{esc(czolo["tytul"])}</span><span class="zajawka">{esc(opis_krotki(czolo, 220))}</span></a>'
-          f'<div class="czolo-obok"><h2 class="tyt-bloku">Najnowsze</h2>{"".join(wiersz(d) for d in obok)}</div></div></section>')
-    tasma = (f'<section class="tasma"><div class="w"><div class="tasma-g"><h2 class="tyt-bloku">Rolki</h2>'
-             f'<a class="wszystkie" href="{u("/filmy/")}">Wszystkie filmy i rolki</a></div>'
-             f'<div class="tasma-lista">{"".join(karta_rolka(d) for d in rolki)}</div></div></section>')
-    dzialy = ''
+    pl = [d for d in filmy if d.get('jezyk') == 'pl']
+    dl = [d for d in pl if d['typ'] == 'film'] or [d for d in filmy if d['typ'] == 'film']
+    rolki = [d for d in pl if d['typ'] == 'rolka']
+    naj = dl[0] if dl else filmy[0]
+    sc = sciana(filmy)
+    pyt = []
+    for d in [x for x in rolki if pytanie(x['tytul'])][:4] + top([x for x in rolki if pytanie(x['tytul'])], 6):
+        if d not in pyt:
+            pyt.append(d)
+    pyt = pyt[:8]
+    pytania = ''.join(f'<a href="{u(d["url"])}" class="{"jest" if i == 0 else ""}"><span class="kw kw-{d["dzial"]}"></span>{esc(d["tytul"])}</a>'
+                      for i, d in enumerate(pyt))
+    drzwi = ''
     for dz, k in DZIALY.items():
         moje = [d for d in filmy if d['dzial'] == dz]
-        f3 = [d for d in moje if d['typ'] == 'film'][:3]
-        r4 = [d for d in moje if d['typ'] == 'rolka'][:4]
-        hist = [a for a in HISTORIE if a.section == dz][:1]
         if not moje:
             continue
-        dzialy += (f'<section class="dzial-blok"><div class="w"><div class="dzial-blok-g">'
-                   f'<h2 class="lockup"><a href="{u("/" + dz + "/")}"><span class="slowo">{k["nazwa"]}</span>{plyta(dz)}</a></h2>'
-                   f'<p>{esc(k["opis"])}</p><a class="wszystkie" href="{u("/" + dz + "/")}">Wszystko z działu ({len(moje)})</a></div>'
-                   f'<div class="dzial-blok-s"><div class="siatka-filmy trzy">{"".join(karta_film(d) for d in f3) or "".join(karta_historii(a) for a in hist)}</div>'
-                   f'<div class="siatka-rolki cztery">{"".join(karta_rolka(d) for d in r4)}</div></div></div></section>')
-    teksty = (f'<section class="teksty"><div class="w"><h2 class="tyt-bloku">Artykuły</h2>'
+        t = (top([d for d in moje if d['typ'] == 'film'], 1) or top(moje, 1))[0]
+        drzwi += (f'<a class="drzwi-{dz}" href="{u("/" + dz + "/")}" style="--tlo:url({miniatura_url(t, True)})">'
+                  f'<span class="pasek pasek-{dz}"></span><span class="drzwi-n">{k["nazwa"]} {plyta(dz)}</span>'
+                  f'<span class="drzwi-h">{esc(HASLA[dz])}</span>'
+                  f'<span class="drzwi-l">{liczba(len(moje), "film", "filmy", "filmów")}</span></a>')
+    wszystkie_w = sum(d.get('wyswietlenia', 0) for d in filmy)
+    hero = (f'<section class="hero"><div class="hero-tlo" aria-hidden="true">'
+            f'<div class="hero-plakat" style="background-image:url({sc["atlas"]})"></div><canvas id="scena"></canvas></div>'
+            f'<div class="w hero-w"><div class="hero-tekst">'
+            f'<h1 class="hero-h"><span>Wiesz więcej</span><span>w minutę.</span></h1>'
+            f'<p class="hero-p">Fakty, historia i nauka w krótkich filmach. Do każdego dostajesz artykuł ze źródłami, więc sprawdzisz wszystko sam.</p>'
+            f'<div class="pytania" aria-label="Pytania z najnowszych filmów"><div class="pytania-okno">{pytania}</div></div>'
+            f'<div class="hero-cta"><a class="guz guz-bialy" href="{u(naj["url"])}">{IK["play"]}Obejrzyj najnowszy film</a>'
+            f'<a class="guz guz-obrys" href="#dzialy">Wybierz dział</a></div>'
+            + (f'<p class="hero-dowod">{wysw_txt(wszystkie_w).replace(" wyświetleń", "")} wyświetleń na trzech kanałach</p>' if wszystkie_w >= 1000 else '')
+            + f'</div></div><p class="scena-tytul" id="scena-tytul" hidden></p>'
+            f'<nav class="drzwi" id="dzialy" aria-label="Działy">{drzwi}</nav>'
+            f'<script type="application/json" id="sciana-dane">{json.dumps(sc, ensure_ascii=False)}</script></section>')
+
+    dalej = [d for d in dl if d is not naj][:3]
+    czas_span = f'<span>{czas_txt(naj["czas"])}</span>' if naj.get('czas') else ''
+    pokaz = (f'<section class="pokaz"><div class="w"><div class="blok-g"><h2 class="tyt-bloku">Najnowszy film</h2>'
+             f'<a class="wszystkie" href="{u("/filmy/")}">Wszystkie filmy</a></div>'
+             f'<a class="pokaz-duzy dz-{naj["dzial"]}" href="{u(naj["url"])}"><span class="kadr"><img src="{miniatura_url(naj, True)}" alt="" width="1280" height="720" loading="lazy"></span>'
+             f'<span class="pokaz-opis"><span class="meta"><span class="dz dz-{naj["dzial"]}">{nazwa(naj["dzial"])} Krótko</span>'
+             f'<time datetime="{naj["data"][:10]}">{data_pl(naj["data"])}</time>{czas_span}</span>'
+             f'<span class="tytul">{esc(naj["tytul"])}</span><span class="zajawka">{esc(opis_krotki(naj, 200))}</span>'
+             f'<span class="guz guz-bialy">{IK["play"]}Oglądaj</span></span></a>'
+             f'<div class="siatka-filmy trzy">{"".join(karta_film(d) for d in dalej)}</div></div></section>')
+
+    tasma_r = rolki[:16]
+    tasma = (f'<section class="tasma"><div class="w blok-g"><h2 class="tyt-bloku">Rolki: jeden temat, minuta</h2>'
+             f'<a class="wszystkie" href="{u("/filmy/")}">Wszystkie rolki</a></div>'
+             f'<div class="tasma-okno"><div class="tasma-lista">{"".join(karta_rolka(d) for d in tasma_r)}</div></div></section>')
+
+    hity = top([d for d in pl if d.get('wyswietlenia')], 5)
+    ranking = ''
+    if len(hity) >= 5:
+        ranking = (f'<section class="hity"><div class="w"><div class="blok-g"><h2 class="tyt-bloku">Najchętniej oglądane</h2>'
+                   f'<p>To, co widzowie oglądają i podsyłają dalej najczęściej.</p></div>'
+                   f'<ol class="ranking ranking-glowna">{"".join(f"<li>{karta(d)}</li>" for d in hity)}</ol></div></section>')
+
+    pasy = ''
+    for dz, k in DZIALY.items():
+        moje = [d for d in filmy if d['dzial'] == dz]
+        if not moje:
+            continue
+        gl = (top([d for d in moje if d['typ'] == 'film'], 1) or moje[:1])[0]
+        r4 = [d for d in moje if d['typ'] == 'rolka' and d is not gl][:4]
+        pasy += (f'<section class="pas dz-{dz}"><div class="w pas-w"><div class="pas-tekst">'
+                 f'<h2 class="lockup"><a href="{u("/" + dz + "/")}"><span class="slowo">{k["nazwa"]}</span>{plyta(dz)}</a></h2>'
+                 f'<p class="haslo">{esc(HASLA[dz])}</p><p>{esc(k["opis"])}</p>'
+                 f'<ul class="zalety">{"".join(f"<li>{esc(z)}</li>" for z in ZALETY_DZIALU[dz])}</ul>'
+                 f'<div class="akcje"><a class="guz" href="{u("/" + dz + "/")}">Wejdź do działu</a>'
+                 f'<a class="guz guz-jasny" href="https://www.youtube.com/{k["uchwyt"]}?sub_confirmation=1" rel="noopener">{IK["yt"]}Subskrybuj</a></div></div>'
+                 f'<div class="pas-media">{karta(gl, "duza") if gl["typ"] == "film" else karta_film(gl, "duza")}'
+                 f'<div class="siatka-rolki cztery">{"".join(karta_rolka(d) for d in r4)}</div></div></div></section>')
+
+    zalety = (f'<section class="dlaczego"><div class="w"><h2 class="tyt-duzy">Dlaczego warto oglądać tutaj</h2><div class="dlaczego-s">'
+              + ''.join(f'<div class="zaleta"><span class="pasek pasek-{c}"></span><h3>{esc(h)}</h3><p>{esc(p)}</p></div>' for c, h, p in ZALETY)
+              + '</div></div></section>')
+    teksty = (f'<section class="teksty"><div class="w"><div class="blok-g"><h2 class="tyt-bloku">Artykuły</h2>'
+              f'<p>Wybrane tematy opisane szerzej, z ilustracjami i pełną listą źródeł.</p></div>'
               f'<div class="siatka-teksty">{"".join(karta_historii(a) for a in HISTORIE)}</div></div></section>')
     ld = {'@context': 'https://schema.org', '@type': 'WebSite', 'name': 'Krótko', 'url': ADRES + '/',
           'description': 'Fakty Krótko, Historia Krótko i Nauka Krótko: krótkie filmy i artykuły ze źródłami.',
@@ -501,7 +653,7 @@ def strona_glowna(filmy):
                         'sameAs': [f'https://www.youtube.com/{v["uchwyt"]}' for v in DZIALY.values()] + [v['facebook'] for v in DZIALY.values()]}}
     strona('/', 'Krótko: fakty, historia i nauka w krótkich filmach',
            'Fakty Krótko, Historia Krótko i Nauka Krótko. Krótkie filmy i rolki z YouTube, do każdego artykuł ze źródłami.',
-           cz + tasma + dzialy + teksty, None, jsonld=[ld], tytul_pelny=True, klasa='glowna')
+           hero + pokaz + tasma + ranking + pasy + zalety + teksty + koncowka(), None, jsonld=[ld], tytul_pelny=True, klasa='glowna')
 
 
 def strony_stale():
@@ -551,7 +703,7 @@ def rss(filmy):
          f'<title>Krótko</title><link>{ADRES}/</link><description>Fakty Krótko, Historia Krótko i Nauka Krótko: nowe filmy i artykuły.</description>'
          f'<language>pl</language><lastBuildDate>{format_datetime(TERAZ)}</lastBuildDate>'
          f'<atom:link href="{ADRES}/rss.xml" rel="self" type="application/rss+xml"/>{"".join(pozycje)}</channel></rss>\n')
-    (OUT / 'rss.xml').write_text(x, 'utf-8')
+    (OUT / 'rss.xml').write_text(bez_pauz(x), 'utf-8')
     for dz in DZIALY:
         pass
 

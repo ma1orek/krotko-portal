@@ -82,13 +82,15 @@ def main():
             grupa = e.find('media:group', NS)
             opis = grupa.find('media:description', NS).text or ''
             data = e.find('a:published', NS).text
+            stat = grupa.find('media:community/media:statistics', NS)
+            wysw = int(stat.get('views', 0)) if stat is not None else 0
             d = filmy.get(id)
             if d is None:
                 if zapowiedz(id):
                     print('premiera, pomijam', id, tytul)
                     continue
                 d = dict(id=id, dzial=dzial, typ='rolka' if '/shorts/' in link else 'film',
-                         tytul=tytul, opis=opis, data=data, jezyk=jezyk(tytul, opis), zrodlo='rss')
+                         tytul=tytul, opis=opis, data=data, jezyk=jezyk(tytul, opis), zrodlo='rss', wyswietlenia=wysw)
                 nadaj_slug(d, zajete)
                 nowe += 1
                 print('nowy', dzial, d['typ'], id, tytul)
@@ -96,6 +98,7 @@ def main():
                 if d.get('tytul') == tytul and d.get('opis') == opis:
                     continue
                 d['tytul'], d['opis'] = tytul, opis
+                d['wyswietlenia'] = max(wysw, d.get('wyswietlenia', 0))
             d['miniatura'] = miniatura(id, d['typ'] == 'rolka')
             zapisz_film(d)
     print('nowe filmy:', nowe)

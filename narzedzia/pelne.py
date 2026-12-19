@@ -114,7 +114,8 @@ def main():
             continue
         d = filmy.get(id) or dict(id=id)
         d.update(dzial=widoczne[id]['dzial'], typ=widoczne[id]['typ'], tytul=j.get('title', ''),
-                 opis=j.get('description', ''), czas=j.get('duration') or 0, pelne=True, ukryty=False)
+                 opis=j.get('description', ''), czas=j.get('duration') or 0, pelne=True, ukryty=False,
+                 wyswietlenia=j.get('view_count') or 0)
         if j.get('timestamp'):
             from datetime import datetime, timezone
             d['data'] = datetime.fromtimestamp(j['timestamp'], timezone.utc).isoformat(timespec='seconds')
