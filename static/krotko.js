@@ -86,3 +86,50 @@ document.addEventListener('click', function (e) {
   }, { rootMargin: '0px 0px -12% 0px' });
   el.forEach(function (e) { io.observe(e); });
 })();
+
+// Karuzela rolek w hero: duże kadry w 3D, sama przechodzi dalej co kilka sekund.
+(function () {
+  var k = document.querySelector('.karuzela');
+  if (!k) return;
+  var s = k.querySelectorAll('.slajd'), n = s.length, akt = 0, stop = false;
+  var blask = document.querySelectorAll('.hero-blask img'), kropki = k.querySelectorAll('.kropki i');
+  var spokojnie = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function ustaw(i) {
+    akt = (i + n) % n;
+    s.forEach(function (e, j) {
+      var o = (j - akt + n) % n;
+      if (o > n / 2) o -= n;
+      e.style.setProperty('--o', o);
+      e.style.setProperty('--a', Math.min(Math.abs(o), 4));
+      e.classList.toggle('jest', o === 0);
+      e.tabIndex = o === 0 ? 0 : -1;
+      e.setAttribute('aria-hidden', o === 0 ? 'false' : 'true');
+    });
+    blask.forEach(function (e, j) { e.classList.toggle('jest', j === akt); });
+    kropki.forEach(function (e, j) { e.classList.toggle('jest', j === akt); });
+  }
+  s.forEach(function (e, j) {
+    e.addEventListener('click', function (ev) { if (j !== akt) { ev.preventDefault(); ustaw(j); } });
+  });
+  k.querySelector('.wstecz').addEventListener('click', function () { ustaw(akt - 1); });
+  k.querySelector('.dalej-k').addEventListener('click', function () { ustaw(akt + 1); });
+  var x0 = null, ruszyl = false;
+  k.addEventListener('pointerdown', function (e) { x0 = e.clientX; ruszyl = false; });
+  k.addEventListener('pointerup', function (e) {
+    if (x0 === null) return;
+    var dx = e.clientX - x0; x0 = null;
+    if (Math.abs(dx) > 40) { ruszyl = true; ustaw(akt + (dx < 0 ? 1 : -1)); }
+  });
+  k.addEventListener('click', function (e) { if (ruszyl) { e.preventDefault(); ruszyl = false; } }, true);
+  k.addEventListener('mouseenter', function () { stop = true; });
+  k.addEventListener('mouseleave', function () { stop = false; });
+  k.addEventListener('focusin', function () { stop = true; });
+  k.addEventListener('focusout', function () { stop = false; });
+  document.addEventListener('keydown', function (e) {
+    if (!k.contains(document.activeElement)) return;
+    if (e.key === 'ArrowRight') ustaw(akt + 1);
+    if (e.key === 'ArrowLeft') ustaw(akt - 1);
+  });
+  ustaw(0);
+  if (!spokojnie) setInterval(function () { if (!stop && !document.hidden) ustaw(akt + 1); }, 4200);
+})();

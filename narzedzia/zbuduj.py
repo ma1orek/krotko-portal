@@ -48,6 +48,7 @@ def liczba(n, jeden, kilka, wiele):
 
 # ---------- ikony ----------
 IK = {
+    'strzalka': '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     'play': '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>',
     'yt': '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15V9l5.2 3z"/></svg>',
     'fb': '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-7.5H16l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.4H8.1v3h2.5V21z"/></svg>',
@@ -57,14 +58,15 @@ IK = {
 
 # ---------- marka ----------
 def logo(dzial=None, tag='a'):
-    pasek = f' pasek-{dzial}' if dzial else ' pasek-wszystkie'
+    pasek = f'<span class="pasek pasek-{dzial}"></span>' if dzial in DZIALY else ''
     return (f'<a class="logo" href="{u("/")}" aria-label="Krótko, strona główna">'
-            f'<span class="plyta">Krótko</span><span class="pasek{pasek}"></span></a>')
+            f'<span class="plyta">Krótko</span>{pasek}</a>')
 
 
 def plyta(dzial, wielkosc=''):
     """Napis „Krótko” na czarnej płycie z paskiem działu, ten sam co w logo."""
-    return f'<span class="plyta-blok {wielkosc}"><span class="plyta">Krótko</span><span class="pasek pasek-{dzial}"></span></span>'
+    pasek = f'<span class="pasek pasek-{dzial}"></span>' if dzial in DZIALY else ''
+    return f'<span class="plyta-blok {wielkosc}"><span class="plyta">Krótko</span>{pasek}</span>'
 
 
 HASLA = {
@@ -152,7 +154,6 @@ def strona(sciezka, tytul, opis, tresc, aktywny=None, obraz=None, typ='website',
 <main id="tresc">{tresc}</main>
 {stopka()}
 <script src="{u('/krotko.js')}?v={WERSJA}" defer></script>
-{f'<script type="module" src="{u("/js/sciana.js")}?v={WERSJA}"></script>' if klasa == 'glowna' else ''}
 </body>
 </html>
 '''
@@ -529,27 +530,6 @@ def pytanie(t):
     return '?' in t and not t[:t.index('?')].isupper()
 
 
-def sciana(filmy):
-    """Atlas kadrów rolek do sceny 3D na stronie głównej (jeden plik zamiast kilkudziesięciu)."""
-    from PIL import Image
-    rolki = [d for d in filmy if d['typ'] == 'rolka' and d['_min'] and d.get('jezyk') == 'pl']
-    wybor = []
-    for d in top(rolki, 16) + rolki[:16]:
-        if d not in wybor:
-            wybor.append(d)
-    wybor = wybor[:24]
-    K, W, H = 6, 240, 426
-    rz = max(1, (len(wybor) + K - 1) // K)
-    atlas = Image.new('RGB', (K * W, rz * H), 'black')
-    for i, d in enumerate(wybor):
-        im = Image.open(MINIATURY / f"{d['id']}.webp").convert('RGB').resize((W, H), Image.LANCZOS)
-        atlas.paste(im, ((i % K) * W, (i // K) * H))
-    (OUT / 'media').mkdir(exist_ok=True)
-    atlas.save(OUT / 'media' / 'sciana.webp', 'WEBP', quality=74, method=6)
-    return {'k': K, 'r': rz, 'atlas': u('/media/sciana.webp'), 'three': u('/js/three.module.min.js'),
-            'kafle': [{'u': u(d['url']), 'd': d['dzial'], 't': d['tytul']} for d in wybor]}
-
-
 def koncowka(dzial=None):
     if dzial:
         k = DZIALY[dzial]
@@ -570,7 +550,24 @@ def strona_glowna(filmy):
     dl = [d for d in pl if d['typ'] == 'film'] or [d for d in filmy if d['typ'] == 'film']
     rolki = [d for d in pl if d['typ'] == 'rolka']
     naj = dl[0] if dl else filmy[0]
-    sc = sciana(filmy)
+    slajdy = []
+    for d in top([x for x in rolki if x['_min']], 6) + [x for x in rolki if x['_min']][:8]:
+        if d not in slajdy:
+            slajdy.append(d)
+    slajdy = slajdy[:11]
+    n = len(slajdy)
+    def poz(i):
+        o = i if i <= n // 2 else i - n
+        return f'--o:{o};--a:{min(abs(o), 4)}'
+    karuzela = ''.join(
+        f'<a class="slajd{" jest" if i == 0 else ""}" href="{u(d["url"])}" style="{poz(i)}" data-i="{i}">'
+        f'<img src="{miniatura_url(d)}" alt="" width="405" height="720"{" fetchpriority=high" if i == 0 else " loading=lazy"}>'
+        f'<span class="pasek pasek-{d["dzial"]}"></span><span class="graj">{IK["play"]}</span>'
+        f'<span class="na-kadrze">'
+        f'<small>{nazwa(d["dzial"])} Krótko{(", " + wysw_txt(d.get("wyswietlenia"))) if wysw_txt(d.get("wyswietlenia")) else ""}</small>'
+        f'<span class="tytul">{esc(d["tytul"])}</span></span></a>' for i, d in enumerate(slajdy))
+    kropki = ''.join('<i class="jest"></i>' if i == 0 else '<i></i>' for i in range(n))
+    blask = ''.join(f'<img src="{miniatura_url(d)}" alt=""{" class=jest" if i == 0 else ""} loading="lazy">' for i, d in enumerate(slajdy))
     pyt = []
     for d in [x for x in rolki if pytanie(x['tytul'])][:4] + top([x for x in rolki if pytanie(x['tytul'])], 6):
         if d not in pyt:
@@ -589,8 +586,7 @@ def strona_glowna(filmy):
                   f'<span class="drzwi-h">{esc(HASLA[dz])}</span>'
                   f'<span class="drzwi-l">{liczba(len(moje), "film", "filmy", "filmów")}</span></a>')
     wszystkie_w = sum(d.get('wyswietlenia', 0) for d in filmy)
-    hero = (f'<section class="hero"><div class="hero-tlo" aria-hidden="true">'
-            f'<div class="hero-plakat" style="background-image:url({sc["atlas"]})"></div><canvas id="scena"></canvas></div>'
+    hero = (f'<section class="hero"><div class="hero-blask" aria-hidden="true">{blask}</div>'
             f'<div class="w hero-w"><div class="hero-tekst">'
             f'<h1 class="hero-h"><span>Wiesz więcej</span><span>w minutę.</span></h1>'
             f'<p class="hero-p">Fakty, historia i nauka w krótkich filmach. Do każdego dostajesz artykuł ze źródłami, więc sprawdzisz wszystko sam.</p>'
@@ -598,9 +594,11 @@ def strona_glowna(filmy):
             f'<div class="hero-cta"><a class="guz guz-bialy" href="{u(naj["url"])}">{IK["play"]}Obejrzyj najnowszy film</a>'
             f'<a class="guz guz-obrys" href="#dzialy">Wybierz dział</a></div>'
             + (f'<p class="hero-dowod">{wysw_txt(wszystkie_w).replace(" wyświetleń", "")} wyświetleń na trzech kanałach</p>' if wszystkie_w >= 1000 else '')
-            + f'</div></div><p class="scena-tytul" id="scena-tytul" hidden></p>'
-            f'<nav class="drzwi" id="dzialy" aria-label="Działy">{drzwi}</nav>'
-            f'<script type="application/json" id="sciana-dane">{json.dumps(sc, ensure_ascii=False)}</script></section>')
+            + f'</div><div class="karuzela" aria-label="Najchętniej oglądane rolki"><div class="karuzela-scena">{karuzela}</div>'
+            f'<div class="karuzela-ster"><button type="button" class="wstecz" aria-label="Poprzednia rolka">{IK["strzalka"]}</button>'
+            f'<span class="kropki">{kropki}</span>'
+            f'<button type="button" class="dalej-k" aria-label="Następna rolka">{IK["strzalka"]}</button></div></div></div>'
+            f'<nav class="drzwi" id="dzialy" aria-label="Działy">{drzwi}</nav></section>')
 
     dalej = [d for d in dl if d is not naj][:3]
     czas_span = f'<span>{czas_txt(naj["czas"])}</span>' if naj.get('czas') else ''
