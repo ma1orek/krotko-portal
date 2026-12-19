@@ -1,4 +1,4 @@
-# Pełna aktualizacja portalu krotko.co z komputera Bartosza (Harmonogram zadań Windows).
+﻿# Pełna aktualizacja portalu krotko.co z komputera Bartosza (Harmonogram zadań Windows).
 # Pobiera wszystkie filmy, opisy i napisy z YouTube, dopasowuje artykuły z katalogów produkcji
 # i wysyła zmiany na GitHub. GitHub Actions buduje i publikuje stronę.
 $env:PYTHONIOENCODING = "utf-8"
@@ -16,7 +16,7 @@ if ($LASTEXITCODE -ne 0) { "budowa nieudana, nic nie wysyłam" | Out-File -Appen
 git add dane artykuly static/yt 2>&1 | Out-Null
 git diff --cached --quiet
 if ($LASTEXITCODE -ne 0) {
-  git commit -m "Aktualizacja filmów, napisów i artykułów" 2>&1 | Out-File -Append -Encoding utf8 $log
+  $msg = Join-Path $repo "_pobrane\commit.txt"; [IO.File]::WriteAllText($msg, "Aktualizacja filmów, napisów i artykułów", (New-Object Text.UTF8Encoding $false)); git commit -F $msg 2>&1 | Out-File -Append -Encoding utf8 $log
   git pull --rebase -X theirs origin main 2>&1 | Out-File -Append -Encoding utf8 $log
   git push origin main 2>&1 | Out-File -Append -Encoding utf8 $log
 } else { "bez zmian" | Out-File -Append -Encoding utf8 $log }

@@ -316,8 +316,6 @@ def strona_filmu(d, filmy):
                 zapis += (f'<details class="zapis-dalej"><summary>{T("Pokaż cały zapis", "Show full transcript")}</summary>'
                           + ''.join(f'<p>{esc(p)}</p>' for p in reszta) + '</details>')
             czesci.append(f'<h2>{T("Co mówimy w filmie", "What the video says")}</h2><div class="tekst zapis-tekst">{zapis}</div>')
-        if d.get('napisy_zrodlo') == 'auto':
-            czesci.append(f'<p class="uwaga">{T("Zapis pochodzi z automatycznych napisów YouTube i może zawierać błędy rozpoznawania mowy.", "The transcript comes from YouTube automatic captions and may contain speech recognition errors.")}</p>')
     if not zrodla_html and d['_zrodla']:
         zrodla_html = '<ul>' + ''.join(
             (f'<li><a href="{esc(url)}" rel="noopener">{esc(et)}</a></li>' if url else f'<li>{esc(et)}</li>')
