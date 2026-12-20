@@ -5,6 +5,7 @@ import re
 from html import escape as esc
 from urllib.parse import urlsplit
 
+import minuty
 from elementy import (ik, ilustracja, kreska, miniatura, okruszki, podpis, subskrybuj,
                       u, zapisz)
 from katalog import (TYPY, jednostka, kanaly, karta, lektura, przycisk, rzedy)
@@ -148,10 +149,27 @@ def lista_zrodel(zrodla, md='', uwagi=None):
 def transkrypcja(d):
     if not d['_napisy']:
         return ''
-    zapis = ''.join(f'<p>{esc(t)}</p>' for t in akapity(d['_napisy']))
+    segmenty = minuty.wczytaj(d)
+    if segmenty:
+        wiersze = []
+        for sek, tekst in segmenty:
+            czas = format_czas(sek) or '0:00'
+            url = f'https://www.youtube.com/watch?v={esc(d["id"])}&amp;t={sek}s'
+            lokalny = f'{esc(u(d["url"]))}?t={sek}'
+            link = f'<a class="at-time" href="{url}" data-jump="{sek}" data-local="{lokalny}" aria-label="Odtwórz od {czas}">{ik("play")}{czas}</a>'
+            wiersze.append(f'<p class="timed">{link}<span>{esc(tekst)}</span></p>')
+        zapis = ''.join(wiersze)
+    else:
+        zapis = ''.join(f'<p><span>{esc(t)}</span></p>' for t in akapity(d['_napisy']))
     otwarty = ' open' if not (d['_tresc'] or d['_md']) else ''
+    szukaj = ''
+    if len(d['_napisy']) >= 950:
+        szukaj = f'''<div class="search-text" hidden>
+<label>{ik("szukaj")}<input type="search" aria-label="Szukaj w zapisie filmu" placeholder="Szukaj w zapisie filmu" maxlength="96" autocomplete="off"></label>
+<small role="status" aria-atomic="true"></small><button type="button" hidden>Wyczyść</button>
+</div>'''
     return f'''<details class="transcript" id="zapis"{otwarty}><summary>{ik("czytaj")}Zapis filmu {ik('dol')}</summary>
-<div class="type">{zapis}</div></details>'''
+{szukaj}<div class="type" lang="{d['jezyk']}">{zapis}</div></details>'''
 
 
 # Nie reklamuj prywatnego filmu jako pełnego odcinka. Dobieramy publiczny materiał
@@ -185,11 +203,36 @@ def odcinki_dla(d, po_id):
             yield 'Cały odcinek w YouTube', None, url
 
 
+def blysk():
+    return '''<figure class="flash-demo">
+<figcaption>Czy dwunasty błysk doleci do stacji?</figcaption>
+<p>Na zegarku jabłka horyzont wypada w chwili 12,4 s. Lampka błyska co sekundę. Zmień moment włączenia lampki.</p>
+<div aria-hidden="true" class="flash-dial">
+<div><span>Przed</span><strong>Horyzont</strong><span>Za</span></div>
+<div class="beam"><i></i></div>
+<div><span>11,8 s</span><b>12,4 s</b><span>13,0 s</span></div>
+</div>
+<div class="js-only">
+<label for="dwunasty">Pierwszy błysk <output for="dwunasty">1,0 s</output></label>
+<input aria-describedby="kiedy" aria-valuetext="1,0 s" id="dwunasty" type="range" min="0" max="9" value="0" step="1">
+<div class="flash-cases" aria-label="Ustaw pierwszy błysk" role="group">
+<button type="button" aria-pressed="true" data-start="0">1,0 s</button>
+<button type="button" aria-pressed="false" data-start="4">1,4 s</button>
+<button type="button" aria-pressed="false" data-start="5">1,5 s</button>
+</div>
+</div>
+<p class="flash-label" id="kiedy" aria-live="polite" aria-atomic="true"><strong>12,0 s</strong> <span>Tak. Do przekroczenia horyzontu zostało 0,4 s. Błysk może jeszcze dotrzeć do stacji.</span></p>
+<small>To chwile nadania w naszym przykładzie. Sygnał dociera do odbiornika później.</small>
+</figure>'''
+
+
 def czesc_tekstowa(d, do_obejrzenia):
     md_zrodla = ''
     if d['_md']:
         czesci = re.split(r'(?im)^##\s+(?:Źródła|Źródło|Sources)\s*$', d['_md'], maxsplit=1)
-        tresc = markdown(czesci[0])
+        # Przyjmujemy wyłącznie znany znacznik, bez osadzania HTML z artykułu.
+        bloki = czesci[0].split('[[dwunasty-blysk]]', 1)
+        tresc = blysk().join(markdown(blok) for blok in bloki)
         if len(czesci) > 1:
             md_zrodla = czesci[1]
     else:

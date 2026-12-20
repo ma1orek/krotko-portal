@@ -43,3 +43,11 @@ Otwórz [lokalną stronę](http://127.0.0.1:8917/). Adresy zaczynają się od uk
 Przed wybraniem odtwarzania lub rozdziału ramka pokazuje lokalną miniaturę. Adres `?t=137` ustawia początek na 2:17, ale sam nie wywołuje połączenia z YouTube. Po wybraniu filmu uruchamia się odtwarzacz z `youtube-nocookie.com`. Przy problemie można wybrać „Od początku” albo otworzyć wskazany czas bezpośrednio w YouTube. Przy wyłączonym JavaScripcie łącza rozdziałów otwierają odpowiednie fragmenty w YouTube.
 
 Klawisz `/` otwiera wyszukiwarkę. Strzałkami wybiera się podpowiedzi, a Escape zamyka okno. Filtry i numer strony można udostępnić w adresie. Plik `szukaj.json` pobiera się dopiero przy szukaniu albo otwarciu niepustej listy zakładek. Przycisk „Zapisz” przechowuje tylko ścieżki materiałów w pamięci lokalnej przeglądarki. Portal nie wymaga konta.
+
+## Zapis filmu
+
+W materiałach z dłuższym zapisem czytelnik może wyszukiwać słowa w akapitach. Pole działa lokalnie i rozpoznaje polskie litery również po wpisaniu ich bez znaków diakrytycznych. Bez skryptów pozostaje cały tekst. Przy odcinkach z czasami przycisk obok akapitu otwiera tę część filmu.
+
+Do zapisów zsynchronizowanych można dodać obok pliku `dane/napisy/<id>.txt` plik `<id>.minuty.json`. Funkcja `minuty.podziel(srt, rozdzialy)` zwraca oczyszczony tekst i dane do JSON. Jako drugi argument przyjmuje listę par (sekunda, tytuł). Przed podziałem użyj `wydanie.bez_pauz` do ujednolicenia myślników w napisach. Gdy treść się zmieni albo czasy wyjdą poza długość filmu, strona pokaże sam tekst. Sprawdź wynik przez `python narzedzia/test_minuty.py`, następnie wykonaj zwykłą kontrolę całej strony.
+
+W tekście „Ostatniego sygnału” znacznik `[[dwunasty-blysk]]` rysuje doświadczenie opisane w artykule. Osobno pokazujemy chwilę nadania według zegarka jabłka i wyjaśniamy, czy błysk może dotrzeć do stacji.

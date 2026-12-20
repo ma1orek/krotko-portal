@@ -640,12 +640,26 @@
     }
     frame.addEventListener('load', poster);
     update();
-    chapters.forEach(el => el.addEventListener('click', e => {
+    const source = new URL(yt);
+    for (const link of all('.movie-text a[href]')) {
+      const target = new URL(link.href);
+      const start = target.searchParams.get('t');
+      if (target.origin !== source.origin || target.pathname !== '/watch' ||
+          !source.searchParams.get('v') || target.searchParams.get('v') !== source.searchParams.get('v') ||
+          !/^\d{1,6}s?$/.test(start || '')) continue;
+      const sec = parseInt(start, 10);
+      if (duration && sec >= duration) continue;
+      link.dataset.jump = sec;
+      link.dataset.local = location.pathname + '?t=' + sec;
+    }
+    const paragraphs = all('a[data-jump]');
+    for (const link of paragraphs) link.href = link.dataset.local;
+    [...chapters, ...paragraphs].forEach(el => el.addEventListener('click', e => {
       if (e.ctrlKey || e.metaKey || e.altKey || e.shiftKey || e.button) return;
       e.preventDefault();
       if (location.href !== el.href) history.pushState(null, '', el.href);
       lastSearch = location.search;
-      play(+el.dataset.clip);
+      play(Number(el.dataset.clip ?? el.dataset.jump));
       const rect = frame.getBoundingClientRect();
       if (rect.top < one('.mast').offsetHeight || rect.bottom > innerHeight) {
         frame.scrollIntoView({ block: 'start', behavior: motion() });
@@ -668,6 +682,65 @@
       lastSearch = location.search;
     });
   }
+  function findInFilm(box) {
+    const field = one('input', box);
+    const clear = one('button', box);
+    const feedback = one('[role=status]', box);
+    const nodes = all('.type > p > span', box.parentElement);
+    const entries = nodes.map(node => {
+      const raw = node.textContent;
+      return { node, raw, simple: normalize(raw) };
+    });
+    let last = '';
+    function render() {
+      const value = field.value;
+      clear.hidden = !value;
+      if (value === last) return;
+      last = value;
+      const terms = tokens(value);
+      let found = 0;
+      for (const { node, raw, simple } of entries) {
+        const match = terms.every(t => includesWord(simple, t));
+        node.parentNode.hidden = !match;
+        if (!match) continue;
+        found++;
+        if (!terms.length) {
+          if (node.childElementCount) node.textContent = raw;
+          continue;
+        }
+        // Zachowaj oryginalną interpunkcję, polskie znaki i znaczniki czasu.
+        const part = document.createDocumentFragment();
+        let pos = 0;
+        for (const word of raw.matchAll(/[\p{Letter}\p{Number}\p{Mark}]+/gu)) {
+          const lit = normalize(word[0]);
+          if (!terms.some(t => includesWord(lit, t))) continue;
+          const mark = document.createElement('mark');
+          mark.textContent = word[0];
+          part.append(raw.slice(pos, word.index), mark);
+          pos = word.index + word[0].length;
+        }
+        part.append(raw.slice(pos));
+        node.replaceChildren(part);
+      }
+      feedback.textContent = terms.length ? (found ? 'Pasujące akapity ' + found + ' z ' + entries.length : 'Brak wyników. Spróbuj krótszego słowa.') : '';
+    }
+    function reset() {
+      field.value = '';
+      render();
+      field.focus();
+    }
+    clear.addEventListener('click', reset);
+    field.addEventListener('input', render);
+    field.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && field.value) {
+        e.preventDefault();
+        reset();
+      }
+    });
+    box.hidden = false;
+    render();
+  }
+  all('.search-text').forEach(findInFilm);
   function showTranscript() {
     const details = one('#zapis');
     if (location.hash === '#zapis' && details) details.open = true;
@@ -701,6 +774,32 @@
   // Obliczenia pokazują zależności występujące w tekstach. Treść działa również bez skryptów.
   const polish = new Intl.NumberFormat('pl-PL', { useGrouping: 'always', maximumFractionDigits: 4 });
   const fmt = n => polish.format(n);
+  const twelfth = one('#dwunasty');
+  if (twelfth) {
+    const fig = twelfth.closest('figure');
+    const presets = all('[data-start]', fig);
+    const seconds = tenths => (tenths / 10).toFixed(1).replace('.', ',') + ' s';
+    function flash() {
+      const dt = +twelfth.value;
+      const t = seconds(10 + dt);
+      twelfth.setAttribute('aria-valuetext', t);
+      one('output', fig).textContent = t;
+      for (const button of presets) button.setAttribute('aria-pressed', String(dt === +button.dataset.start));
+      one('.beam i', fig).style.left = (2 + dt) / 12 * 100 + '%';
+      const msg = dt < 4
+        ? 'Tak. Do przekroczenia horyzontu zostało ' + seconds(4 - dt) + '. Błysk może jeszcze dotrzeć do stacji.'
+        : dt === 4 ? 'Nie. Na samym horyzoncie nawet światło wysłane prosto w stronę stacji już jej nie dosięgnie.'
+          : 'Nie. Jabłko przekroczyło horyzont ' + seconds(dt - 4) + ' wcześniej. Światło nie wydostanie się na zewnątrz.';
+      one('#kiedy strong', fig).textContent = seconds(120 + dt);
+      one('#kiedy span', fig).textContent = msg;
+    }
+    twelfth.addEventListener('input', flash);
+    for (const button of presets) button.addEventListener('click', () => {
+      twelfth.value = button.dataset.start;
+      flash();
+    });
+    flash();
+  }
   const journey = one('#sekundy');
   if (journey) {
     const fig = journey.closest('figure');
