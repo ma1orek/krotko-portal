@@ -442,9 +442,14 @@ Głos lektora jest syntetyczny. Zdjęcia archiwalne mają opisane pochodzenie.</
 
 def prywatnosc():
     return f'''<div class="wrap"><article class="info"><h1>Prywatność</h1>
-<p class="lead">Filmy i artykuły są dostępne bez konta. Nie używamy ciasteczek, pikseli reklamowych ani skryptów analitycznych zewnętrznych firm.</p>
+<p class="lead">Filmy i artykuły są dostępne bez konta. Nie używamy pikseli reklamowych. Google Analytics włącza się tylko po Twojej zgodzie.</p>
 <div class="type"><h2 id="filmy">Filmy z YouTube</h2>
 <p>Miniatury wyświetlamy z naszego serwera. Odtwarzacz YouTube w trybie zwiększonej prywatności (youtube-nocookie.com) ładuje się po wybraniu odtwarzania lub rozdziału. Wtedy przeglądarka łączy się z serwerami Google, które otrzymują m.in. adres IP oraz informacje o przeglądarce. Obowiązuje <a href="https://policies.google.com/privacy?hl=pl">polityka prywatności Google</a>.</p>
+<h2 id="analityka">Statystyki odwiedzin</h2>
+<p>Po kliknięciu „Zgadzam się” na pasku na dole strony włączamy Google Analytics 4 (Google Ireland Limited). Mierzymy odwiedziny stron oraz kliknięcia w filmy, kanały i subskrypcję na YouTube. Google zapisuje wtedy w przeglądarce ciasteczka _ga. Sygnały reklamowe i personalizacja reklam są wyłączone. Bez zgody do Google nie trafia żadne żądanie analityczne. Decyzję możesz zmienić w każdej chwili: <button type="button" class="pill" onclick="window.krotkoZgoda&&window.krotkoZgoda()">Zmień zgodę</button>.</p>
+<p>Niezależnie od tego liczymy wejścia własnym licznikiem bez ciasteczek: serwer MERA Robotics zapisuje adres strony, źródło wejścia oraz dzienny skrót z adresu IP i przeglądarki. Samego adresu IP nie przechowujemy, a skrót zmienia się każdego dnia.</p>
+<h2>Administrator</h2>
+<p>Administratorem danych jest MERA Robotics sp. z o.o. Kontakt: <a href="mailto:contact@merarobotics.com">contact@merarobotics.com</a>.</p>
 <h2>Zakładki</h2>
 <p>Po wybraniu „Zapisz” adres materiału trafia do pamięci lokalnej przeglądarki na tym urządzeniu. Nie wysyłamy listy do serwera. Aby usunąć materiał, odznacz zakładkę na stronie <a href="{esc(u('/zapisane/'))}">Zapisane</a>. Możesz też wyczyścić dane witryny w przeglądarce.</p>
 <h2>Wyszukiwanie i linki</h2>

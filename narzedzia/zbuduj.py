@@ -69,6 +69,8 @@ class Wydanie:
 <link rel="preload" href="{esc(u('/font/krotko-latin-ext-800.woff2'))}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{zasob('styl.css')}">
 <script defer src="{zasob('krotko.js')}"></script>
+<script defer src="{zasob('analityka.js')}"></script>
+<script defer src="https://merarobotics.com/mera-site.js"></script>
 <meta property="og:locale" content="pl_PL"><meta property="og:site_name" content="Krótko">
 <meta property="og:type" content="{typ}"><meta property="og:url" content="{kanon}">
 <meta property="og:title" content="{tytul}"><meta property="og:description" content="{opis}">
@@ -131,7 +133,7 @@ class Wydanie:
                         aktywny=a.section, obraz=f'/media/{a.image}.webp', alt=OBRAZY[a.image]['alt'],
                         typ='article', jsonld=meta.tekst(a), data=DATA_TEKSTOW)
         self.strona('/o-nas/', 'O redakcji | Krótko', 'Zespół Krótko, nasze kanały, zasady sprawdzania informacji, kontakt w sprawie poprawek i autorzy ilustracji.', czytelnia.redakcja(filmy))
-        self.strona('/prywatnosc/', 'Prywatność | Krótko', 'Jak działa odtwarzacz YouTube i gdzie przeglądarka przechowuje zakładki w serwisie Krótko.', czytelnia.prywatnosc())
+        self.strona('/prywatnosc/', 'Prywatność | Krótko', 'Jak działa odtwarzacz YouTube, statystyki odwiedzin za zgodą i zakładki w serwisie Krótko.', czytelnia.prywatnosc())
         self.strona('/404.html', 'Nie znaleźliśmy tej strony | Krótko', 'Wyszukaj film lub artykuł na krotko.co.', czytelnia.brak(), indeksuj=False)
         for stary, cel in adresy_archiwalne(filmy).items():
             self.przekierowanie(stary, cel)
