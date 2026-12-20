@@ -11,7 +11,7 @@ from elementy import (ik, ilustracja, kreska, miniatura, okruszki, podpis, subsk
 from katalog import (TYPY, jednostka, kanaly, karta, lektura, przycisk, rzedy)
 from wspolne import DZIALY, akapity
 from wydanie import (DATA_TEKSTOW, HISTORIE, OBRAZY, adres, bez_pauz, data_pl, do_artykulu,
-                     format_czas, kanal, powiazane, teksty_filmu)
+                     film_yt, format_czas, kanal, powiazane, teksty_filmu)
 
 LINK_MD = re.compile(r'\[([^\]\n]+)\]\((https?://[^\s<>]+?)\)(?=[.,;:!?)]?(?:\s|$))')
 
@@ -186,20 +186,35 @@ ODCINEK_FAKTY = {
 }
 
 
+# Powiązania z wykazu publikacji. W opisach tych rolek nie ma adresu odcinka.
+PELNE_ODCINKI = {
+    'SuqYnBF_zeM': 'j8uRFcv9SC0',
+    'tIUnSJue3qc': 'j8uRFcv9SC0',
+    'mQABB1DtNqQ': 'j8uRFcv9SC0',
+    '45ozhWxruLc': 'j8uRFcv9SC0',
+}
+
+
 def odcinki_dla(d, po_id):
     """Łącz wprost przez identyfikator filmu. Nie zgaduj powiązań po podobnym tytule."""
-    if d['id'] in ODCINEK_FAKTY and not d['_odcinki'] and 'urBts9e7Vpw' in po_id:
-        yield 'Więcej na ten temat', po_id['urBts9e7Vpw'], ''
+    if not d['_odcinki']:
+        if d['id'] in ODCINEK_FAKTY and 'urBts9e7Vpw' in po_id:
+            yield 'Więcej na ten temat', po_id['urBts9e7Vpw'], ''
+        elif pelny := po_id.get(PELNE_ODCINKI.get(d['id'])):
+            yield 'Cały film', pelny, ''
     for url in d['_odcinki']:
-        kod = re.search(r'(?:youtu\.be/|[?&]v=|/shorts/)([\w-]{11})', url)
-        cel = po_id.get(kod[1]) if kod else None
+        kod, start = film_yt(url)
+        cel = po_id.get(kod)
         if cel and cel != d:
-            yield 'Cały film', cel, ''
-        elif kod and kod[1] in POKREWNE:
-            inny = po_id.get(POKREWNE[kod[1]])
+            if 0 < start < cel['czas']:
+                yield f'Cały film od {format_czas(start)}', cel, f'?t={start}'
+            else:
+                yield 'Cały film', cel, ''
+        elif kod in POKREWNE:
+            inny = po_id.get(POKREWNE[kod])
             if inny and inny != d:
                 yield 'Więcej na ten temat', inny, ''
-        elif not cel:
+        elif kod and not cel:
             yield 'Cały odcinek w YouTube', None, url
 
 
@@ -226,6 +241,32 @@ def blysk():
 </figure>'''
 
 
+def opis_html(akapity, ma_rozdzialy):
+    """Traktuj wiersze z opisu jak tekst. Zachowaj podział na punkty."""
+    wynik = []
+    lista = False
+    for i, tekst in enumerate(akapity):
+        if tekst.startswith('- '):
+            if not lista:
+                wynik.append('<ul>')
+                lista = True
+            wynik.append(f'<li>{esc(tekst[2:])}</li>')
+            continue
+        if lista:
+            wynik.append('</ul>')
+            lista = False
+        if ma_rozdzialy and re.fullmatch(r'(?:rozdziały|chapters)\s*:?', tekst, re.I):
+            continue
+        if (re.fullmatch(r'Najważniejsze (?:ustalenia|liczby):', tekst, re.I)
+                and i + 1 < len(akapity) and akapity[i+1].startswith('- ')):
+            wynik.append(f'<h2>{esc(tekst[:-1])}</h2>')
+        else:
+            wynik.append(f'<p>{esc(tekst)}</p>')
+    if lista:
+        wynik.append('</ul>')
+    return ''.join(wynik)
+
+
 def czesc_tekstowa(d, do_obejrzenia):
     md_zrodla = ''
     if d['_md']:
@@ -236,11 +277,11 @@ def czesc_tekstowa(d, do_obejrzenia):
         if len(czesci) > 1:
             md_zrodla = czesci[1]
     else:
-        tresc = ''.join(f'<p>{esc(x)}</p>' for x in d['_tresc'])
+        tresc = opis_html(d['_tresc'], bool(d['_rozdzialy']))
     odcinki = []
     for etykieta, cel, url in do_obejrzenia:
         if cel:
-            odcinki.append(f'<a class="episode" href="{esc(u(cel["url"]))}">{ik("play")}<span>{etykieta}<br><b>{esc(cel["tytul"])}</b></span></a>')
+            odcinki.append(f'<a class="episode" href="{esc(u(cel["url"] + url))}">{ik("play")}<span>{etykieta}<br><b>{esc(cel["tytul"])}</b></span></a>')
         else:
             odcinki.append(f'<a href="{esc(url)}" class="next" rel="noopener">{etykieta} {ik("skos")}</a>')
     zrodla = lista_zrodel(d['_zrodla'], md_zrodla, d['_uwagi'])

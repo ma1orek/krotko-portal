@@ -8,7 +8,7 @@ import unicodedata
 from collections import Counter
 from datetime import datetime, timezone, timedelta
 from html import escape as esc, unescape
-from urllib.parse import urlsplit
+from urllib.parse import parse_qs, urlsplit
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from wspolne import (ADRES, ARTYKULY, DZIALY, KORZEN, MINIATURY, NAPISY, PL,
@@ -187,6 +187,46 @@ def rozdzialy(pozycje, czas):
     return wynik
 
 
+ODSYLACZ_FILMU = re.compile(
+    r'(?:cały|pełny)\s+(?:film|odcinek)(?:\s+[„"][^”"\n]{1,140}[”"])?'
+    r'(?:\s+na\s+@[\w.-]+)?(?:\.?\s+(?:zobacz\s+)?od\s+\d{1,3}:\d\d(?::\d\d)?)?\s*[.:]?', re.I)
+
+
+def film_yt(url):
+    """Identyfikator i sekunda wejścia z bezpośredniego adresu filmu."""
+    if not adres(url):
+        return '', 0
+    p = urlsplit(url)
+    args = parse_qs(p.query)
+    host = p.netloc.lower()
+    if host in ('youtu.be', 'www.youtu.be'):
+        kod = p.path.removeprefix('/')
+    elif host in ('youtube.com', 'www.youtube.com', 'm.youtube.com'):
+        if p.path == '/watch':
+            kod = args.get('v', [''])[0]
+        elif p.path.startswith('/shorts/'):
+            kod = p.path.removeprefix('/shorts/')
+        else:
+            return '', 0
+    else:
+        return '', 0
+    if not re.fullmatch(r'[-\w]{11}', kod, re.ASCII):
+        return '', 0
+    czas = (args.get('t') or args.get('start') or [''])[0]
+    sek = int(czas.rstrip('s')) if re.fullmatch(r'[0-9]{1,6}s?', czas) else 0
+    return kod, sek
+
+
+def cel_z_opisu(wiersz, kolejny):
+    """Opis rolki może podawać zaproszenie i adres osobno, także po źródłach."""
+    link = LINK.search(wiersz)
+    if not ODSYLACZ_FILMU.fullmatch(wiersz[:link.start()].strip() if link else wiersz):
+        return ''
+    sam_link = wiersz[link.start():] if link else kolejny
+    url = adres(sam_link) if LINK.fullmatch(sam_link) else ''
+    return url if url and film_yt(url)[0] else ''
+
+
 def czytaj_opis(opis):
     """Zachowaj wszystkie linki w wierszu, podpisy nad linkami i uwagi o licencjach."""
     akapity, rozdz, zrodla, uwagi, filmy = [], [], [], [], []
@@ -211,8 +251,17 @@ def czytaj_opis(opis):
         if (et or url) and (et, url) not in zrodla:
             zrodla.append((et, url))
 
-    for linia in (opis or '').splitlines():
-        s = linia.strip()
+    wiersze = [s.strip() for s in (opis or '').splitlines()]
+    pomin = -1
+    for i, s in enumerate(wiersze):
+        if i == pomin:
+            continue
+        if s and (pelny := cel_z_opisu(s, wiersze[i + 1] if i + 1 < len(wiersze) else '')):
+            akapit()
+            filmy.append(pelny)
+            if not LINK.search(s):
+                pomin = i + 1
+            continue
         if not s:
             akapit()
             continue
@@ -221,10 +270,10 @@ def czytaj_opis(opis):
         dlugi = ODCINEK.search(s)
         if dlugi:
             dodatkowe = s[dlugi.start():].strip()
-            for cel in LINK.findall(dodatkowe):
-                if adres(cel):
-                    filmy.append(adres(cel))
-            s = s[:dlugi.start()].strip()
+            linki_w_zaproszeniu = [adres(link) for link in LINK.findall(dodatkowe)]
+            if all(film_yt(url)[0] for url in linki_w_zaproszeniu):
+                filmy.extend(linki_w_zaproszeniu)
+                s = s[:dlugi.start()].strip()
         s = SUB.sub('', ZAPROSZENIE.split(s, 1)[0].strip()).strip()
         wstep, znak, tytul_aktu = s.rpartition(' Źródło: ')
         if znak and tytul_aktu in AKTY:
@@ -272,6 +321,9 @@ def czytaj_opis(opis):
             if etykiety and s.startswith(('-', '•')) and not etykiety[-1].endswith(':'):
                 zrodlo(podpis())
             etykiety.append(s.lstrip('-•* '))
+        elif re.match(r'^[-•*]\s+\S', s):
+            akapit()
+            akapity.append('- ' + czyste(s[1:]))
         else:
             bufor.append(s)
     akapit()
@@ -373,6 +425,31 @@ def dane():
 
 
 POMIJANE = set('jak jakie jakim jakim jest jestesmy jeden jedno dlatego dlaczego ten tego tych nie ale kiedy dlaczego gdzie co gdyby kto czy przez ile w na po przestal sie za bo by do i lub mozna z do od w ze tak tym moze ktory ktora ktore bardziej raz jego dwa albo naprawde mowi dla mial dlaczego prof sprawdzamy tylko to tez jeden najpierw tego nagle stalo sa bylo ktorych czym ma jest nad sa czlowiek czlowieka ktora te jako pod ktorym rok roku mozna jaki razy'.split())
+
+
+def adresy_archiwalne(filmy):
+    """Przekieruj tylko potwierdzone zamiany z publicznym, aktualnym celem."""
+    po_id = {d['id']: d for d in filmy}
+    zajete = {d['url'] for d in filmy} | {a.url for a in HISTORIE}
+    wynik = {f'/filmy/{slug}/': po_id[KODY['kody'][kod]]['url']
+             for slug, kod in KODY['stare_filmy'].items() if KODY['kody'][kod] in po_id}
+    for stary in wczytaj_filmy().values():
+        if not (stary.get('przekieruj') is True and stary.get('ukryty')):
+            continue
+        cel = po_id.get(stary.get('zastapiony_przez'))
+        if not cel:
+            continue
+        dzial, slug = stary['dzial'], stary['slug']
+        if (dzial not in DZIALY or dzial != cel['dzial'] or stary.get('typ') != cel['typ']
+                or not re.fullmatch(r'[-a-z0-9_]+', slug)):
+            raise ValueError(f'Niepoprawne zastąpienie filmu {stary["id"]}')
+        adres = f'/{dzial}/{slug}/'
+        if adres == cel['url']:
+            continue
+        if adres in zajete or adres in wynik:
+            raise ValueError(f'Zajęty adres dawnej wersji {adres}')
+        wynik[adres] = cel['url']
+    return wynik
 
 
 def powiazane(d, wszystkie, n=5):

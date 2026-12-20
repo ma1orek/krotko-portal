@@ -12,7 +12,7 @@ from PIL import Image
 
 from elementy import BAZA, PODGLAD
 from wspolne import ADRES, DZIALY, KORZEN
-from wydanie import HISTORIE, KODY, dane
+from wydanie import HISTORIE, adresy_archiwalne, dane
 
 OUT = KORZEN / '_site'
 
@@ -76,7 +76,6 @@ def kontrola():
     pliki = {('/' + p.relative_to(OUT).as_posix()).removesuffix('index.html'): p
              for p in OUT.rglob('*') if p.is_file()}
     filmy = {d['url']: d for d in dane()}
-    po_id = {d['id']: d['url'] for d in filmy.values()}
     teksty = {a.url for a in HISTORIE}
     spis = json.loads((OUT / 'szukaj.json').read_text('utf8'))
     adresy = [p['url'] for p in spis]
@@ -88,8 +87,7 @@ def kontrola():
     stale = {'/', '/filmy/', '/rolki/', '/artykuly/', '/o-nas/', '/prywatnosc/', *('/'+dz+'/' for dz in DZIALY)}
     indeksowane = set(adresy) | stale
     reczne = {'/zapisane/', '/szukaj/', '/404.html'}
-    przekierowania = {f'/filmy/{slug}/': po_id[KODY['kody'][kod]] for slug, kod in KODY['stare_filmy'].items()
-                      if KODY['kody'][kod] in po_id}
+    przekierowania = adresy_archiwalne(filmy.values())
     strony = {path: Strona(plik.read_text('utf8')) for path, plik in pliki.items() if plik.suffix == '.html'}
     test(set(strony) == indeksowane | reczne | set(przekierowania), 'Zbiór wygenerowanych stron')
     linki = Counter()

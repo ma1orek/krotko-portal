@@ -8,9 +8,11 @@
  "napisy_zrodlo": "auto",
  "opis": "Na liście z 2013 roku, którą pokazał SciFun, zawody twórcze były prawie bez ryzyka. W ankiecie brytyjskiego Stowarzyszenia Autorów z 2024 roku 36% tłumaczy i 26% ilustratorów stwierdziło, że już straciło pracę przez generatywną AI. Werdykt dla listy: mylił się.\n\nCały odcinek na kanale Nauka Krótko.\n\nKrótki fragment filmu SciFun „Czy Sztuczna Inteligencja zabierze nam pracę?” (2019, minuta 9:07) przytaczamy w celu analizy i krytyki (prawo cytatu): https://www.youtube.com/watch?v=LSPPQPryIAQ\nŹródło liczby:\n- Society of Authors, 2024: https://www2.societyofauthors.org/2024/04/11/soa-survey-reveals-a-third-of-translators-and-quarter-of-illustrators-losing-work-to-ai/\nAnimacje są nasze. Komentarz czyta głos syntetyczny.",
  "pelne": true,
+ "przekieruj": true,
  "slug": "fotografowie-i-kompozytorzy-mieli-byc-bezpieczni-a-jednak",
  "typ": "rolka",
  "tytul": "Fotografowie i kompozytorzy mieli być bezpieczni. A jednak? #shorts",
- "ukryty": false,
- "wyswietlenia": 201
+ "ukryty": true,
+ "wyswietlenia": 201,
+ "zastapiony_przez": "fPkrsYi32GQ"
 }

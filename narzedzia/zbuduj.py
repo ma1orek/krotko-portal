@@ -10,7 +10,7 @@ import karty
 import metadane as meta
 from elementy import BAZA, PODGLAD, STATIC, naglowek, rozmiar, stopka, u, warianty, zasob
 from wspolne import ADRES, DZIALY, KORZEN
-from wydanie import DATA_TEKSTOW, HISTORIE, KODY, OBRAZY, dane, kanal, skrot
+from wydanie import DATA_TEKSTOW, HISTORIE, OBRAZY, adresy_archiwalne, dane, kanal, skrot
 
 OUT = KORZEN / '_site'
 
@@ -133,10 +133,8 @@ class Wydanie:
         self.strona('/o-nas/', 'O redakcji | Krótko', 'Zespół Krótko, nasze kanały, zasady sprawdzania informacji, kontakt w sprawie poprawek i autorzy ilustracji.', czytelnia.redakcja(filmy))
         self.strona('/prywatnosc/', 'Prywatność | Krótko', 'Jak działa odtwarzacz YouTube i gdzie przeglądarka przechowuje zakładki w serwisie Krótko.', czytelnia.prywatnosc())
         self.strona('/404.html', 'Nie znaleźliśmy tej strony | Krótko', 'Wyszukaj film lub artykuł na krotko.co.', czytelnia.brak(), indeksuj=False)
-        for stary, kod in KODY['stare_filmy'].items():
-            vid = KODY['kody'][kod]
-            if vid in po_id:
-                self.przekierowanie(f'/filmy/{stary}/', po_id[vid]['url'])
+        for stary, cel in adresy_archiwalne(filmy).items():
+            self.przekierowanie(stary, cel)
 
 
 def main():
