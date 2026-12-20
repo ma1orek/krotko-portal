@@ -592,7 +592,11 @@
       const url = new URL(yt);
       if (sec) url.searchParams.set('t', sec + 's');
       external.href = url.href;
-      one('span', external).textContent = sec ? 'Otwórz od ' + timeLabel(sec) + ' w YouTube' : 'Otwórz w YouTube';
+      const label = sec ? 'Otwórz na YouTube od ' + timeLabel(sec) : 'Otwórz na YouTube';
+      one('span', external).textContent = (active ? 'Brak obrazu? ' : '') + label;
+      external.classList.toggle('alternate', active);
+      // Nie ponawiaj połączenia automatycznie. Osadzony odtwarzacz może milczeć
+      // nawet po odpowiedzi HTTP 200. Widz sam wybiera ponowny start lub inny odtwarzacz.
       if (active && privacy.querySelector('a')) privacy.textContent = 'Odtwarzacz YouTube w trybie zwiększonej prywatności.';
       let current;
       if (new URL(location.href).searchParams.has('t') || active) {

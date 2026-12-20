@@ -264,6 +264,9 @@ svg{display:block}
 .privacy>span a,.go-sub{text-decoration:underline;text-underline-offset:3px;text-decoration-color:#adafaf}
 .privacy .external-yt{min-height:44px;font-weight:760;display:inline-flex;align-items:center;gap:4px;color:#323435;padding-block:4px}
 .privacy .ico{width:14px;height:14px}
+.privacy .external-yt.alternate{padding:9px 14px;max-width:100%;border:1px solid #dcdad4;background:#fff;border-radius:12px;color:#1b1b1b;line-height:1.35;gap:7px;text-wrap:balance}
+.privacy .external-yt.alternate .ico{flex:none}
+.privacy .external-yt.alternate:hover,.privacy .external-yt.alternate:focus-visible{background:var(--wash);border-color:#9b9a97}
 .chosen-time{display:flex;align-items:center;justify-content:space-between;margin:9px 0 0;padding:9px 11px 9px 16px;gap:12px;background:var(--wash);border-radius:11px;font-size:.884rem;line-height:1.42;font-weight:750;flex-wrap:wrap}
 .chosen-time .action{min-height:44px;font-size:.84rem;padding:0 12px}
 .chosen-time .ico{width:15px;height:15px}
