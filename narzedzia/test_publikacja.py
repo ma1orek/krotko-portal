@@ -129,6 +129,34 @@ class Publikacja(unittest.TestCase):
                 pelne.lista_kanalu('test')
         self.assertFalse(wspolne.wczytaj_filmy()[VID].get('ukryty'))
 
+    def test_nowe_premiery_nie_maskuja_ubytku_calej_zakladki(self):
+        filmy = {str(i):dict(dzial='historia', typ='rolka') for i in range(18)}
+        filmy.update({str(i):dict(dzial='nauka', typ='film') for i in range(18,43)})
+        statusy = {str(i):dict(status='NA') for i in range(18,43)}
+        statusy.update({str(i):dict(status='is_upcoming') for i in range(43,75)})
+        self.assertEqual(pelne.niepelne_zakladki(filmy, statusy), {('historia','rolka')})
+
+    def test_pojedynczy_ubytek_na_kompletnej_liscie(self):
+        filmy = {str(i):film() for i in range(10)}
+        obecne = {str(i):dict(status='NA') for i in range(9)}
+        self.assertFalse(pelne.niepelne_zakladki(filmy, obecne))
+
+    def test_wstrzymany_odcinek_nie_wraca_z_metadanych(self):
+        wspolne.zapisz_film(film(ukryty=True, wstrzymany=True, data=DATA))
+        self.rss(wpis(VID, DATA, 'Nowa wersja opisu'))
+        wynik = self.pelne(availability='public', timestamp=1608384300)
+        self.assertTrue(wynik[VID]['ukryty'])
+        self.assertEqual(wynik[VID]['opis'], 'Pełny opis')
+        self.assertEqual(wydanie.dane(), [])
+
+    def test_brak_rolek_nie_usuwa_ich_przy_odswiezaniu_filmow(self):
+        rolka = film(STARY, data=DATA)
+        rolka['typ'] = 'rolka'
+        wspolne.zapisz_film(rolka)
+        wszystkie = self.pelne(availability='public', timestamp=1608384300)
+        self.assertEqual(set(wszystkie), {VID,STARY})
+        self.assertFalse(wszystkie[STARY].get('ukryty'))
+
     def test_brak_zbednego_nadpisania_pliku(self):
         wspolne.zapisz_film(film(data=DATA))
         with patch.object(Path, 'write_text', side_effect=AssertionError('zbędny zapis')):

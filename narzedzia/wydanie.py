@@ -12,7 +12,7 @@ from urllib.parse import urlsplit
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from wspolne import (ADRES, ARTYKULY, DZIALY, KORZEN, MINIATURY, NAPISY, PL,
-                     ROZDZIAL, SMIECI, NAGLOWEK_ZRODEL, czas_txt, data_publikacji, wczytaj_filmy)
+                     ROZDZIAL, SMIECI, NAGLOWEK_ZRODEL, czas_txt, data_publikacji, wczytaj_filmy, wstrzymany)
 
 RED = KORZEN / 'redakcja'
 sys.path.insert(0, str(RED))
@@ -304,7 +304,7 @@ def dane():
     lista = []
     zajete = {a.url for a in HISTORIE}
     for d in wczytaj_filmy().values():
-        if d.get('ukryty') or d.get('zastapiony_przez') or d.get('dzial') not in DZIALY:
+        if d.get('ukryty') or wstrzymany(d) or d.get('dzial') not in DZIALY:
             continue
         publikacja = data_publikacji(d.get('data'))
         if publikacja is None:

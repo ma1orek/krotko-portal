@@ -100,6 +100,26 @@ def data_szczegolow(j, znana=None):
     return None
 
 
+def niepelne_zakladki(filmy, widoczne):
+    """Sprawdź poprzednie ID osobno dla każdego kanału i rodzaju nagrania.
+
+    Kolejne zaplanowane premiery i nowe filmy z innych kanałów potrafią
+    ukryć brak całej zakładki Shorts w wynikach odczytu.
+    """
+    grupy = {}
+    for vid, d in filmy.items():
+        if not d.get('ukryty') and not wstrzymany(d):
+            grupy.setdefault((d['dzial'], d['typ']), set()).add(vid)
+    braki = set()
+    for para, znane in grupy.items():
+        znalezione = sum(1 for vid in znane if vid in widoczne
+                         and widoczne[vid].get('status') != 'is_upcoming')
+        if znalezione < len(znane) * 0.8:
+            print('niepełna zakładka, zachowuję poprzednie nagrania', *para, znalezione, '/', len(znane))
+            braki.add(para)
+    return braki
+
+
 def main():
     wszystko = '--wszystko' in sys.argv
     filmy = wczytaj_filmy()
@@ -113,13 +133,11 @@ def main():
         for id, v in lst.items():
             widoczne[id] = dict(v, dzial=dzial)
 
-    if len(widoczne) < 0.8 * len([d for d in filmy.values() if not d.get('ukryty')]):
-        print('Lista z YouTube podejrzanie krótka, przerywam bez zmian.')
-        return
+    niepelne = niepelne_zakladki(filmy, widoczne)
 
     do_pobrania = [id for id, v in widoczne.items()
                    if v['status'] not in ('is_upcoming',)
-                   and not filmy.get(id, {}).get('zastapiony_przez')
+                   and not wstrzymany(filmy.get(id, {}))
                    and (wszystko or id not in filmy or not filmy[id].get('pelne')
                         or filmy[id].get('ukryty') or not data_publikacji(filmy[id].get('data'))
                         or not (NAPISY / f'{id}.txt').exists())]
@@ -178,9 +196,9 @@ def main():
 
     # filmy, które zniknęły z kanału (usunięte albo prywatne), chowamy, nie kasujemy
     for id, d in filmy.items():
-        if d.get('zastapiony_przez'):
+        if wstrzymany(d):
             d['ukryty'] = True
-        elif id not in widoczne and not d.get('ukryty'):
+        elif id not in widoczne and not d.get('ukryty') and (d['dzial'], d['typ']) not in niepelne:
             d['ukryty'] = True
             print('ukryty', id, d.get('tytul'))
     for d in filmy.values():

@@ -29,6 +29,11 @@ REZERWOWANE = {'slonce-i-czarna-dziura', 'polska-przy-stole-g20', 'dziesiec-dni-
 KANAL_DZIAL = {v['kanal']: k for k, v in DZIALY.items()}
 
 
+def wstrzymany(d):
+    """Zastąpione i wstrzymane nagrania pozostają poza katalogiem po zmianach w YouTube."""
+    return bool(d.get('zastapiony_przez') or d.get('wstrzymany'))
+
+
 def data_publikacji(iso):
     """Zwróć czas publicznej premiery, bez zgadywania daty na podstawie pobrania."""
     if not isinstance(iso, str):

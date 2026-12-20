@@ -87,7 +87,7 @@ def main():
                 print('pomijam niepełny wpis lub przyszłą premierę', dzial, id, file=sys.stderr)
                 continue
             d = filmy.get(id)
-            if d and (d.get('ukryty') or d.get('zastapiony_przez')):
+            if d and (d.get('ukryty') or wstrzymany(d)):
                 continue
             link = e.find('a:link', NS)
             link = link.get('href', '') if link is not None else ''
