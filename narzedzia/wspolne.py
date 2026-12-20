@@ -102,15 +102,21 @@ def jezyk(tytul, opis):
 def tekst_z_napisow(tresc):
     """VTT albo SRT -> czysty tekst (bez znaczników czasu, bez powtórzeń z napisów automatycznych)."""
     linie, poprz = [], None
-    for l in tresc.splitlines():
-        l = l.strip().lstrip('\ufeff')
-        if not l or l == 'WEBVTT' or '-->' in l or re.fullmatch(r'\d+', l):
+    wiersze = [w.strip().lstrip('\ufeff') for w in tresc.splitlines()]
+    # W numerowanym SRT następny napis może być świadomym powtórzeniem.
+    # Automatyczne VTT potrafią przenosić ostatni wiersz do kolejnego napisu.
+    pierwszy = next((w for w in wiersze if w), '')
+    indeksy = {i for i, w in enumerate(wiersze[:-1])
+               if w.isdecimal() and re.match(r'^(?:\d+:)?\d\d:\d\d[,.]\d{3}\s+-->', wiersze[i + 1])}
+    srt = bool(indeksy) and not pierwszy.startswith('WEBVTT')
+    for i, l in enumerate(wiersze):
+        if not l or '-->' in l or i in indeksy:
             continue
-        if re.match(r'^(Kind|Language|NOTE|STYLE)\b', l):
+        if not srt and re.match(r'^(WEBVTT|Kind|Language|NOTE|STYLE)\b', l):
             continue
         l = re.sub(r'<[^>]+>', '', l)
         l = html.unescape(l).strip()
-        if not l or l == poprz:
+        if not l or (not srt and l == poprz):
             continue
         poprz = l
         linie.append(l)

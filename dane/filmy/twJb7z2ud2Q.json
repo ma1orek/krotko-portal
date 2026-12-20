@@ -1,13 +1,17 @@
 {
+ "czas": 53,
  "data": "2026-12-19T19:30:04+00:00",
  "dzial": "fakty",
  "id": "twJb7z2ud2Q",
  "jezyk": "pl",
  "miniatura": true,
+ "napisy_zrodlo": "produkcja",
  "opis": "W 2016 r., przy okazji raportu „Polska wieś 2016”, prof. Jerzy Wilkin, ekonomista badający wieś, mówił: „ciągle mamy statystycznie milion dwieście tysięcy gospodarstw. Francja, która ma prawie dwukrotnie więcej użytków rolnych niż Polska, ma około 400 000 gospodarstw”.\n\nSprawdzamy w danych Eurostatu o strukturze gospodarstw rolnych. W 2016 r.: Polska 1 410 660 gospodarstw, Francja 455 390. Polską liczbę profesor nawet zaniżył. W ostatnim pełnym spisie, z 2020 r.: Polska 1 301 490, Francja 393 030, przy 14,7 mln ha użytków rolnych w Polsce i 27,4 mln ha we Francji. Średnie gospodarstwo: 11 ha w Polsce, prawie 70 ha we Francji.\n\nŹródła\nWszechnica FWW, rozmowa z prof. Jerzym Wilkinem „O raporcie Polska wieś 2016. Raport o stanie wsi”, opublikowana 25.10.2016 (fragment ok. 3:03-3:15)\nhttps://www.youtube.com/watch?v=WuwRe0ssD38\n\nEurostat, Farm indicators by legal status of the holding… (ef_m_farmleg), aktualizacja 17.12.2026: liczba gospodarstw i użytki rolne, Polska i Francja, 2016 i 2020\nhttps://ec.europa.eu/eurostat/databrowser/view/ef_m_farmleg/default/table?lang=en\nhttps://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ef_m_farmleg?geo=PL&geo=FR&farmtype=TOTAL&so_eur=TOTAL&uaarea=TOTAL&leg_form=TOTAL&statinfo=TOTAL&unit=HA&unit=HLD&lang=en\n\nSubskrybuj Fakty Krótko po kolejne sprawdzone liczby.\nKomentarz i animacje własne. Głos lektora syntetyczny.\n\n#rolnictwo #wieś #Polska #FaktyKrótko #Shorts",
+ "pelne": true,
  "slug": "prof-jerzy-wilkin-polska-ma-3-razy-wiecej-gospodarstw-niz-francja",
  "typ": "rolka",
  "tytul": "Prof. Jerzy Wilkin: Polska ma 3 razy więcej gospodarstw niż Francja? Sprawdzamy Eurostat",
+ "ukryty": false,
  "wyswietlenia": 409,
  "zrodlo": "rss"
 }

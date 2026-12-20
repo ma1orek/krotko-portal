@@ -1,13 +1,17 @@
 {
+ "czas": 52,
  "data": "2026-12-20T10:30:01+00:00",
  "dzial": "fakty",
  "id": "NnzevKC90S0",
  "jezyk": "pl",
  "miniatura": true,
+ "napisy_zrodlo": "produkcja",
  "opis": "W 2013 r. prof. Jan Popczyk, energetyk z Politechniki Śląskiej, mówił o zmianach w energetyce Stanów Zjednoczonych po rewolucji łupkowej: „udział energetyki węglowej był 50 procent, dzisiaj udział jest 40 procent”.\n\nSprawdzamy w danych amerykańskiej agencji EIA (Monthly Energy Review, tabela 7.2a). Udział węgla w produkcji prądu w USA: 49,0% w 2006 r., 38,9% w 2013 r. Obie liczby się zgadzają. W 2025 r. już tylko 16,6%, a wiatr i słońce dały razem 17,2%. Od 2013 r. udział węgla spadł ponad dwa razy.\n\nŹródła\nWszechnica FWW, rozmowa z prof. Janem Popczykiem „Obywatele vs korporacje. Czy energetyka rozproszona wzmocni kapitał społeczny Polaków?”, opublikowana 14.11.2013 (fragment ok. 8:29-8:37)\nhttps://www.youtube.com/watch?v=gBJ9eTEOErQ\n\nU.S. Energy Information Administration, Monthly Energy Review, Table 7.2a Electricity Net Generation: Total (All Sectors), dane roczne 2006, 2013, 2025\nhttps://www.eia.gov/totalenergy/data/browser/?tbl=T07.02A\n\nSubskrybuj Fakty Krótko po kolejne sprawdzone liczby.\nKomentarz i animacje własne. Głos lektora syntetyczny.\n\n#energia #węgiel #USA #FaktyKrótko #Shorts",
+ "pelne": true,
  "slug": "prof-jan-popczyk-wegiel-daje-ameryce-40-pradu-sprawdzamy-dane-eia",
  "typ": "rolka",
  "tytul": "Prof. Jan Popczyk: węgiel daje Ameryce 40% prądu? Sprawdzamy dane EIA",
+ "ukryty": false,
  "wyswietlenia": 192,
  "zrodlo": "rss"
 }

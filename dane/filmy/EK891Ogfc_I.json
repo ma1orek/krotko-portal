@@ -1,13 +1,17 @@
 {
+ "czas": 54,
  "data": "2026-12-19T15:00:03+00:00",
  "dzial": "historia",
  "id": "EK891Ogfc_I",
  "jezyk": "pl",
  "miniatura": true,
+ "napisy_zrodlo": "produkcja",
  "opis": "Lato 1920 roku. Polski radiowywiad przejmuje sowieckie rozkazy o zmianie planu wojny, a w sztabach pada pytanie, kto mógł wymyślić coś tak głupiego. Opowiada prof. Grzegorz Nowik. My dopowiadamy, skąd Polacy znali te rozkazy: od sierpnia 1919 roku łamali sowieckie szyfry i przez całą wojnę przejęli blisko 4 tysiące depesz.\n\nFragment wykładu: prof. Grzegorz Nowik, „Obrócić koło historii. Wojna polsko-bolszewicka 1919-1921”, Wszechnica FWW, https://www.youtube.com/watch?v=ZmdjhgISzyI, licencja Creative Commons Uznanie autorstwa (CC BY). Fragment skrócony, z naszymi napisami i komentarzem. Komentarz czyta głos syntetyczny.\n\nŹródła komentarza\ndzieje.pl (PAP) o Janie Kowalewskim i pierwszym złamanym szyfrze: https://dzieje.pl/node/120885\ndzieje.pl (PAP) o polskim radiowywiadzie w 1920 roku: https://dzieje.pl/node/118395\nIPN, „Armia Konna na froncie polskim w 1920 r.”: https://przystanekhistoria.pl/pa2/teksty/29170,Armia-Konna-na-froncie-polskim-w-1920-r.html\n\nSubskrybuj Historię Krótko po więcej opowieści ze źródłami.\n#HistoriaKrótko #BitwaWarszawska #1920",
+ "pelne": true,
  "slug": "nowik-kto-wymyslil-taki-glupi-plan-polacy-czytali-rozkazy-bolszewikow",
  "typ": "rolka",
  "tytul": "Nowik: „kto wymyślił taki głupi plan?” Polacy czytali rozkazy bolszewików w 1920 #Shorts",
+ "ukryty": false,
  "wyswietlenia": 382,
  "zrodlo": "rss"
 }

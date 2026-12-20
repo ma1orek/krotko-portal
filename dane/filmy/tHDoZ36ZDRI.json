@@ -1,13 +1,17 @@
 {
+ "czas": 50,
  "data": "2026-12-20T11:00:17+00:00",
  "dzial": "historia",
  "id": "tHDoZ36ZDRI",
  "jezyk": "pl",
  "miniatura": true,
+ "napisy_zrodlo": "produkcja",
  "opis": "Historyk Andrzej Friszke przytacza szacunek prof. Tadeusza Łepkowskiego: około 1870 roku tylko 30-35% mówiących po polsku miało świadomość przynależności do narodu polskiego. Dopowiadamy: szacunek pochodzi z książki „Polska - narodziny nowoczesnego narodu 1764-1870” z 1967 roku. Polski nie było wtedy na mapie od 75 lat, a poczucie wspólnego narodu, także wśród chłopów, kształtowało się w kolejnych dziesięcioleciach.\n\nFragment wykładu: prof. dr hab. Andrzej Friszke, „Podziały polityczne Polaków w XX wieku”, Wszechnica FWW, https://www.youtube.com/watch?v=YrqQZIIkyOc, licencja Creative Commons Uznanie autorstwa (CC BY). Fragment skrócony, z naszymi napisami i komentarzem. Komentarz czyta głos syntetyczny.\n\nSubskrybuj Historię Krótko po więcej opowieści ze źródłami.\n#HistoriaKrótko #XIXwiek #HistoriaPolski",
+ "pelne": true,
  "slug": "friszke-w-1870-tylko-co-trzeci-mowiacy-po-polsku-czul-sie-polakiem",
  "typ": "rolka",
  "tytul": "Friszke: w 1870 tylko co trzeci mówiący po polsku czuł się Polakiem? #Shorts",
+ "ukryty": false,
  "wyswietlenia": 12,
  "zrodlo": "rss"
 }

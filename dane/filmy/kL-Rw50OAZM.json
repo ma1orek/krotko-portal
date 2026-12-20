@@ -1,13 +1,17 @@
 {
+ "czas": 51,
  "data": "2026-12-20T12:00:27+00:00",
  "dzial": "fakty",
  "id": "kL-Rw50OAZM",
  "jezyk": "pl",
  "miniatura": true,
+ "napisy_zrodlo": "produkcja",
  "opis": "W nagraniu opublikowanym przez Wszechnicę FWW w 2013 r. Jeremi Mordasewicz z Konfederacji Lewiatan mówił: „spośród 38 milionów Polaków 16 milionów tylko pracuje, a blisko 10 milionów żyje z emerytur i rent”.\n\nSprawdzamy w danych GUS. W 2012 r. pracowało 15,6 mln osób (BAEL), a emerytury i renty pobierało przeciętnie 9,0 mln osób, więc „blisko 10 mln” było zawyżone. Według obecnych definicji BAEL pracujących przybyło od tamtej pory ponad 2 mln: z 15,1 mln w 2012 r. do 17,2 mln w 2025 r., choć ludność spadła z 38,5 do 37,3 mln. Emerytów i rencistów jest 9,45 mln. Na jednego emeryta lub rencistę przypada dziś 1,82 pracującego wobec 1,67 w 2012 r.\n\nŹródła\nWszechnica FWW, wystąpienie Jeremiego Mordasewicza „Polityka społeczna w perspektywie przedsiębiorców”, opublikowane 17.10.2013 (fragment ok. 3:51-4:03)\nhttps://www.youtube.com/watch?v=8Dx78dvPKm8\n\nGUS, Bank Danych Lokalnych: pracujący według BAEL (średnia roczna 2012) oraz emeryci i renciści (przeciętna miesięczna liczba osób, 2012)\nhttps://bdl.stat.gov.pl/api/v1/data/by-variable/155055?unit-level=0&format=json\nhttps://bdl.stat.gov.pl/api/v1/data/by-variable/479270?unit-level=0&format=json\n\nGUS, wyniki BAEL przeliczone dla lat 2010-2020 według definicji od 2021 r.\nhttps://stat.gov.pl/obszary-tematyczne/rynek-pracy/pracujacy-bezrobotni-bierni-zawodowo-wg-bael/informacja-na-temat-przeliczonych-dla-lat-2010-2020-wynikow-badania-aktywnosci-ekonomicznej-ludnosci-bael,37,1.html\n\nGUS, Aktywność ekonomiczna ludności Polski w 2025 r. (17 241 tys. pracujących)\nhttps://stat.gov.pl/obszary-tematyczne/rynek-pracy/pracujacy-bezrobotni-bierni-zawodowo-wg-bael/aktywnosc-ekonomiczna-ludnosci-polski-w-2025-r-,4,62.html\n\nGUS, Emerytury i renty w 2025 r. (9 450,2 tys. osób)\nhttps://stat.gov.pl/obszary-tematyczne/warunki-zycia/dochody-wydatki-i-warunki-zycia-ludnosci/emerytury-i-renty-w-2025-r-,32,17.html\n\nGUS, Ludność. Stan i struktura w 2025 r. (stan w dniu 31 grudnia)\nhttps://stat.gov.pl/obszary-tematyczne/ludnosc/ludnosc/ludnosc-stan-i-struktura-oraz-ruch-naturalny-w-przekroju-terytorialnym-w-2025-r-stan-w-dniu-31-grudnia,6,40.html\n\nSubskrybuj Fakty Krótko po kolejne sprawdzone liczby.\nKomentarz i animacje własne. Głos lektora syntetyczny.\n\n#praca #emerytury #Polska #FaktyKrótko #Shorts",
+ "pelne": true,
  "slug": "jeremi-mordasewicz-16-mln-pracuje-blisko-10-mln-na-emeryturze",
  "typ": "rolka",
  "tytul": "Jeremi Mordasewicz: 16 mln pracuje, blisko 10 mln na emeryturze? Sprawdzamy GUS",
+ "ukryty": false,
  "wyswietlenia": 1,
  "zrodlo": "rss"
 }

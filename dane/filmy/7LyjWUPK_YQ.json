@@ -1,13 +1,17 @@
 {
+ "czas": 56,
  "data": "2026-12-19T20:30:35+00:00",
  "dzial": "fakty",
  "id": "7LyjWUPK_YQ",
  "jezyk": "pl",
  "miniatura": true,
+ "napisy_zrodlo": "produkcja",
  "opis": "W 2022 r. astronom dr hab. Grzegorz Michałek mówił w wykładzie o aktywności Słońca: „cykle aktywności słonecznej są coraz niższe”, a liczba plam w maksimum „spada mniej więcej o 50 procent, od 200 do wielkości 100”.\n\nSprawdzamy w danych SILSO, światowego centrum danych o plamach słonecznych przy Królewskim Obserwatorium Belgii. Wygładzony wskaźnik plam w szczycie cyklu 22 (1989 r.): 212,5, cyklu 23 (2001 r.): 180,3, cyklu 24 (2014 r.): 116,4. Spadek się zgadzał. Ale cykl 25 osiągnął szczyt w październiku 2024 r.: 160,9, choć prognoza panelu z 2019 r. zakładała 105-125. Najnowszy cykl przerwał trend.\n\nŹródła\nWszechnica FWW, wykład dr. hab. Grzegorza Michałka „Aktywność Słońca a pogoda kosmiczna”, opublikowany 16.07.2022 (fragmenty ok. 17:56-18:00 i 18:12-18:19)\nhttps://www.youtube.com/watch?v=5BveTJsuq_A\n\nSILSO, Royal Observatory of Belgium, Solar cycles min/max (wygładzony wskaźnik plam)\nhttps://www.sidc.be/SILSO/cyclesminmax\n\nSIDC, „Solar Cycle 25 reached its maximum in October 2024” (wartość 161, prognoza panelu z 2019 r.: 105-125)\nhttps://sidc.be/article/solar-cycle-25-reached-its-maximum-october-2024\n\nSubskrybuj Fakty Krótko po kolejne sprawdzone liczby.\nKomentarz i animacje własne. Głos lektora syntetyczny.\n\n#Słońce #kosmos #astronomia #FaktyKrótko #Shorts",
+ "pelne": true,
  "slug": "dr-hab-grzegorz-michalek-cykle-slonca-coraz-slabsze-sprawdzamy-dane",
  "typ": "rolka",
  "tytul": "Dr hab. Grzegorz Michałek: cykle Słońca coraz słabsze? Sprawdzamy dane SILSO",
+ "ukryty": false,
  "wyswietlenia": 0,
  "zrodlo": "rss"
 }

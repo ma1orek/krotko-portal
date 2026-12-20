@@ -53,6 +53,27 @@ class Minuty(unittest.TestCase):
         self.post['id'] = 'bez-czasu'
         self.assertFalse(wczytaj(self.post, self.root))
 
+    def test_swiadome_powtorzenie(self):
+        napis = self.srt.replace('Twój zegarek.', 'Mój zegarek.')
+        tekst, dane = podziel(napis, [(0, 'Start'), (3, 'Powtórzenie')])
+        self.assertEqual(tekst, 'Mój zegarek. Mój zegarek. Która godzina?')
+        self.assertEqual(dane['akapity'][1][0], 3)
+
+    def test_liczba_w_tresci_to_nie_numer_napisu(self):
+        napis = self.srt.replace('Mój zegarek.', 'Rok\n1989').replace('Twój zegarek.', '2026')
+        self.assertEqual(podziel(napis, [])[0], 'Rok 1989 2026 Która godzina?')
+
+    def test_napisy_automatyczne_przewijaja_wiersze(self):
+        napis = ('\ufeffWEBVTT\nKind: captions\nLanguage: pl\n\n'
+                 '00:00.400 --> 00:01.500\nWczoraj\nliczyliśmy\n\n'
+                 '00:01.510 --> 00:03.500\nliczyliśmy\n150\njabłek.\n')
+        self.assertEqual(tekst_z_napisow(napis), 'Wczoraj liczyliśmy 150 jabłek.')
+
+    def test_liczby_w_numerowanym_vtt(self):
+        napis = ('WEBVTT\n\n1\n00:00:00.100 --> 00:00:01.800\nW tym roku\n\n'
+                 '2\n00:00:01.800 --> 00:00:03.200\nW tym roku\n365\ndni.\n')
+        self.assertEqual(tekst_z_napisow(napis), 'W tym roku 365 dni.')
+
     def test_zla_kolejnosc(self):
         with self.assertRaises(ValueError):
             podziel(self.srt.replace('00:01:07,810', '00:00:01,101'), [])

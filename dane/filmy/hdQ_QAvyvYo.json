@@ -1,13 +1,17 @@
 {
+ "czas": 55,
  "data": "2026-12-19T18:30:39+00:00",
  "dzial": "fakty",
  "id": "hdQ_QAvyvYo",
  "jezyk": "pl",
  "miniatura": true,
+ "napisy_zrodlo": "produkcja",
  "opis": "Na Festiwalu Nauki w 2019 r. sinolog dr Marcin Jacoby porównywał zgłoszenia patentowe z 2017 r.: „W Polsce to są cztery tysiące, w Chinach milion trzysta”.\n\nSprawdzamy. W 2017 r. chińscy wynalazcy zgłosili w swoim urzędzie 1 245 709 wynalazków, polscy niecałe 4 tys., czyli około 300 razy mniej. Najnowsze dane za 2025 r.: Chiny 1 774 890 zgłoszeń rezydentów, Polska 3 345. Liczby się zgadzały, a przepaść urosła do ponad 500 razy.\n\nŹródła\nWszechnica FWW, wykład dr. Marcina Jacoby’ego „Chiny innowacyjne - mocarstwo wiedzy”, XXIII Festiwal Nauki, 21.09.2019 (fragment ok. 12:19-12:27)\nhttps://www.youtube.com/watch?v=kyVQs224mG8\n\nWIPO, Intellectual property statistical country profile 2025: Chiny i Polska (aktualizacja 11.2026)\nhttps://www.wipo.int/edocs/statistics-country-profile/en/cn.pdf\nhttps://www.wipo.int/edocs/statistics-country-profile/en/pl.pdf\n\nUrząd Patentowy RP, Raport roczny 2025 (wynalazki zgłoszone przez podmioty krajowe: 3345)\nhttps://uprp.gov.pl/sites/default/files/Raport%20roczny%202025.pdf\n\nBank Światowy, Patent applications, residents (IP.PAT.RESD), dane za 2017 r.\nhttps://data.worldbank.org/indicator/IP.PAT.RESD\n\nSubskrybuj Fakty Krótko po kolejne sprawdzone liczby.\nKomentarz i animacje własne. Głos lektora syntetyczny.\n\n#Chiny #patenty #innowacje #FaktyKrótko #Shorts",
+ "pelne": true,
  "slug": "dr-marcin-jacoby-chiny-maja-300-razy-wiecej-patentow-niz-polska",
  "typ": "rolka",
  "tytul": "Dr Marcin Jacoby: Chiny mają 300 razy więcej patentów niż Polska? Sprawdzamy WIPO",
+ "ukryty": false,
  "wyswietlenia": 476,
  "zrodlo": "rss"
 }

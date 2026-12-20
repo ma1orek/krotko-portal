@@ -1,13 +1,17 @@
 {
+ "czas": 51,
  "data": "2026-12-19T13:30:10+00:00",
  "dzial": "fakty",
  "id": "zkoDc2NjdBQ",
  "jezyk": "pl",
  "miniatura": true,
+ "napisy_zrodlo": "produkcja",
  "opis": "Na wykładzie w 2016 r. Marcin Popkiewicz, popularyzator wiedzy o klimacie i energii, pokazywał wykres cen węgla na rynkach światowych: „mniej więcej teraz 40 parę dolarów za tonę”, a „generalny trend jest w dół i raczej jeszcze przez kolejne lata” taki będzie.\n\nDorysowujemy ten wykres danymi Banku Światowego (węgiel australijski, ceny miesięczne, nominalne). Na początku 2016 r. tona kosztowała 49-50 dolarów, najmniej od końca 2006 r. Później trend się odwrócił: we wrześniu 2022 r. 431 dolarów, w listopadzie 2026 r. 146 dolarów. Prognoza dalszego spadku się nie sprawdziła: węgiel jest dziś prawie trzy razy droższy niż w 2016 r.\n\nŹródła\nWszechnica FWW, wykład Marcina Popkiewicza „Zmiany klimatyczne jako wyzwanie współczesności”, Klub Inteligencji Katolickiej, opublikowany 14.03.2016 (fragment 31:43-31:52)\nhttps://www.youtube.com/watch?v=rOMKF703O_w\n\nBank Światowy, Commodity Price Data (The Pink Sheet), CMO Historical Data Monthly, arkusz „Monthly Prices”, kolumna „Coal, Australian” ($/mt), aktualizacja 2.12.2026\nhttps://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx\nhttps://www.worldbank.org/en/research/commodity-markets\n\nSubskrybuj Fakty Krótko po kolejne sprawdzone liczby.\nKomentarz i animacje własne. Głos lektora syntetyczny.\n\n#węgiel #energia #ceny #FaktyKrótko #Shorts",
+ "pelne": true,
  "slug": "marcin-popkiewicz-wegiel-bedzie-taniec-przez-lata-sprawdzamy-ceny-do",
  "typ": "rolka",
  "tytul": "Marcin Popkiewicz: węgiel będzie tanieć przez lata? Sprawdzamy ceny do 2026 roku",
+ "ukryty": false,
  "wyswietlenia": 378,
  "zrodlo": "rss"
 }

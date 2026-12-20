@@ -1,13 +1,17 @@
 {
+ "czas": 43,
  "data": "2026-12-20T09:00:09+00:00",
  "dzial": "fakty",
  "id": "OlayCUzOyEY",
  "jezyk": "pl",
  "miniatura": true,
+ "napisy_zrodlo": "produkcja",
  "opis": "W wykładzie opublikowanym przez Wszechnicę FWW w 2013 r. prof. Bogdan Mach, socjolog z Collegium Civitas, mówił: „Kobiety dalej zarabiają mniej, ale w Polsce ta różnica wynosi 7,5 procent”.\n\nSprawdzamy w danych Eurostatu o nieskorygowanej luce płacowej (różnica średnich stawek godzinowych brutto kobiet i mężczyzn). Dla Polski w 2006 r.: dokładnie 7,5%. Najnowsze dane, za 2024 r.: w Polsce 4,0%, średnio w Unii Europejskiej 11,1%. Liczba była prawdziwa, a dziś różnica w Polsce jest prawie o połowę mniejsza.\n\nŹródła\nWszechnica FWW, wykład prof. Bogdana Macha „Nierówności społeczne po 1989 roku”, opublikowany 22.08.2013 (fragment ok. 55:44-55:50)\nhttps://www.youtube.com/watch?v=OqFTPAZs2b0\n\nEurostat, Gender pay gap in unadjusted form (sdg_05_20), aktualizacja 27.11.2026\nhttps://ec.europa.eu/eurostat/databrowser/view/sdg_05_20/default/table?lang=en\nhttps://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sdg_05_20?geo=PL&geo=EU27_2020&lang=en\n\nSubskrybuj Fakty Krótko po kolejne sprawdzone liczby.\nKomentarz i animacje własne. Głos lektora syntetyczny.\n\n#płace #równość #praca #FaktyKrótko #Shorts",
+ "pelne": true,
  "slug": "prof-bogdan-mach-kobiety-w-polsce-zarabiaja-o-7-5-mniej-sprawdzamy",
  "typ": "rolka",
  "tytul": "Prof. Bogdan Mach: kobiety w Polsce zarabiają o 7,5% mniej? Sprawdzamy Eurostat",
+ "ukryty": false,
  "wyswietlenia": 251,
  "zrodlo": "rss"
 }
