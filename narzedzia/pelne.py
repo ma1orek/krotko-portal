@@ -9,6 +9,7 @@
 Użycie: python narzedzia/pelne.py [--wszystko]
 """
 import json, subprocess, sys, tempfile, shutil, re
+from datetime import datetime, timezone
 from pathlib import Path
 from wspolne import *
 from rss import miniatura
@@ -23,9 +24,11 @@ def lista_kanalu(kanal):
         p = subprocess.run([YTDLP, '--flat-playlist', '--no-warnings', '--print', '%(id)s|%(live_status)s|%(availability)s',
                             f'https://www.youtube.com/channel/{kanal}/{zakladka}'],
                            capture_output=True, text=True, encoding='utf-8', errors='ignore')
+        if p.returncode:
+            raise RuntimeError(f'Niepełny odczyt kanału {kanal}, zakładka {zakladka}')
         for l in p.stdout.splitlines():
             id, status, dost = (l.split('|') + ['', ''])[:3]
-            if len(id) == 11:
+            if re.fullmatch(r'[-_a-zA-Z0-9]{11}', id) and dost in ('', 'NA', 'public'):
                 wynik[id] = dict(typ=typ, status=status)
     return wynik
 
@@ -79,6 +82,24 @@ def katalog_produkcji():
     return out
 
 
+def data_szczegolow(j, znana=None):
+    """Czas premiery lub publikacji. upload_date może poprzedzać premierę."""
+    if data_publikacji(znana):
+        return znana
+    for pole in ('release_timestamp', 'timestamp'):
+        try:
+            ts = int(j.get(pole))
+            if ts < 1:
+                continue
+            when = datetime.fromtimestamp(ts, timezone.utc)
+        except (OverflowError, OSError, TypeError, ValueError):
+            continue
+        if when > datetime.now(timezone.utc):
+            return None
+        return when.isoformat(timespec='seconds')
+    return None
+
+
 def main():
     wszystko = '--wszystko' in sys.argv
     filmy = wczytaj_filmy()
@@ -98,7 +119,10 @@ def main():
 
     do_pobrania = [id for id, v in widoczne.items()
                    if v['status'] not in ('is_upcoming',)
-                   and (wszystko or id not in filmy or not filmy[id].get('pelne') or not (NAPISY / f'{id}.txt').exists())]
+                   and not filmy.get(id, {}).get('zastapiony_przez')
+                   and (wszystko or id not in filmy or not filmy[id].get('pelne')
+                        or filmy[id].get('ukryty') or not data_publikacji(filmy[id].get('data'))
+                        or not (NAPISY / f'{id}.txt').exists())]
     print('szczegóły do pobrania:', len(do_pobrania))
     if not gotowy:
         pobierz_szczegoly(do_pobrania, tmp)
@@ -110,15 +134,17 @@ def main():
         if not info.exists():
             continue
         j = json.loads(info.read_text('utf-8'))
-        if j.get('live_status') == 'is_upcoming' or j.get('availability') not in (None, 'public', 'unlisted'):
+        if j.get('live_status') == 'is_upcoming' or j.get('availability') not in (None, 'public'):
             continue
         d = filmy.get(id) or dict(id=id)
+        data = data_szczegolow(j, d.get('data'))
+        if not data:
+            print('odkładam film do odczytu daty publikacji', id)
+            continue
+        d['data'] = data
         d.update(dzial=widoczne[id]['dzial'], typ=widoczne[id]['typ'], tytul=j.get('title', ''),
                  opis=j.get('description', ''), czas=j.get('duration') or 0, pelne=True, ukryty=False,
                  wyswietlenia=j.get('view_count') or 0)
-        if j.get('timestamp'):
-            from datetime import datetime, timezone
-            d['data'] = datetime.fromtimestamp(j['timestamp'], timezone.utc).isoformat(timespec='seconds')
         d['jezyk'] = (j.get('language') or '')[:2] or jezyk(d['tytul'], d['opis'])
         if d['jezyk'] not in ('pl', 'en'):
             d['jezyk'] = jezyk(d['tytul'], d['opis'])
@@ -152,11 +178,11 @@ def main():
 
     # filmy, które zniknęły z kanału (usunięte albo prywatne), chowamy, nie kasujemy
     for id, d in filmy.items():
-        if id not in widoczne and not d.get('ukryty'):
+        if d.get('zastapiony_przez'):
+            d['ukryty'] = True
+        elif id not in widoczne and not d.get('ukryty'):
             d['ukryty'] = True
             print('ukryty', id, d.get('tytul'))
-        elif id in widoczne and d.get('ukryty') and d.get('pelne'):
-            d['ukryty'] = False
     for d in filmy.values():
         if 'dzial' in d and 'tytul' in d:
             if not d.get('ukryty'):

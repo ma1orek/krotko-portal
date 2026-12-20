@@ -12,7 +12,7 @@ from urllib.parse import urlsplit
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from wspolne import (ADRES, ARTYKULY, DZIALY, KORZEN, MINIATURY, NAPISY, PL,
-                     ROZDZIAL, SMIECI, NAGLOWEK_ZRODEL, czas_txt, wczytaj_filmy)
+                     ROZDZIAL, SMIECI, NAGLOWEK_ZRODEL, czas_txt, data_publikacji, wczytaj_filmy)
 
 RED = KORZEN / 'redakcja'
 sys.path.insert(0, str(RED))
@@ -304,7 +304,11 @@ def dane():
     lista = []
     zajete = {a.url for a in HISTORIE}
     for d in wczytaj_filmy().values():
-        if d.get('ukryty') or d.get('dzial') not in DZIALY:
+        if d.get('ukryty') or d.get('zastapiony_przez') or d.get('dzial') not in DZIALY:
+            continue
+        publikacja = data_publikacji(d.get('data'))
+        if publikacja is None:
+            print('pomijam film bez potwierdzonej daty publikacji', d.get('id'), file=sys.stderr)
             continue
         vid, slug = d['id'], d['slug']
         if not (re.fullmatch(r'[-\w]{11}', vid, re.ASCII) and re.fullmatch(r'[-a-z0-9_]+', slug)):
@@ -319,7 +323,7 @@ def dane():
         d['typ'] = 'rolka' if d.get('typ') == 'rolka' else 'film'
         d['czas'] = max(0, int(d.get('czas') or 0))
         d['wyswietlenia'] = max(0, int(d.get('wyswietlenia') or 0))
-        d['_data'] = data(d['data'])
+        d['_data'] = publikacja
         d['data'] = d['_data'].isoformat(timespec='seconds')
         aktualizacja = data(d.get('zmiana') or d['data'])
         d['_zmiana'] = max(aktualizacja, d['_data']).isoformat(timespec='seconds')

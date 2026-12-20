@@ -1,6 +1,7 @@
 """Wspólne dane i funkcje portalu Krótko (krotko.co)."""
 import json, re, unicodedata, html
 from pathlib import Path
+from datetime import datetime as _datetime, timezone as _timezone
 
 KORZEN = Path(__file__).resolve().parent.parent
 DANE = KORZEN / 'dane'
@@ -28,6 +29,19 @@ REZERWOWANE = {'slonce-i-czarna-dziura', 'polska-przy-stole-g20', 'dziesiec-dni-
 KANAL_DZIAL = {v['kanal']: k for k, v in DZIALY.items()}
 
 
+def data_publikacji(iso):
+    """Zwróć czas publicznej premiery, bez zgadywania daty na podstawie pobrania."""
+    if not isinstance(iso, str):
+        return None
+    try:
+        when = _datetime.fromisoformat(iso.replace('Z', '+00:00'))
+    except ValueError:
+        return None
+    if when.tzinfo is None:
+        when = when.replace(tzinfo=_timezone.utc)
+    return when if when <= _datetime.now(_timezone.utc) else None
+
+
 def wczytaj_filmy():
     out = {}
     for p in sorted(FILMY.glob('*.json')):
@@ -38,7 +52,10 @@ def wczytaj_filmy():
 
 def zapisz_film(d):
     FILMY.mkdir(parents=True, exist_ok=True)
-    (FILMY / f"{d['id']}.json").write_text(json.dumps(d, ensure_ascii=False, indent=1, sort_keys=True) + '\n', 'utf-8')
+    p = FILMY / f"{d['id']}.json"
+    tekst = json.dumps(d, ensure_ascii=False, indent=1, sort_keys=True) + '\n'
+    if not p.exists() or p.read_text('utf-8') != tekst:
+        p.write_text(tekst, encoding='utf-8', newline='\n')
 
 
 PL = str.maketrans('ąćęłńóśźżĄĆĘŁŃÓŚŹŻ', 'acelnoszzACELNOSZZ')

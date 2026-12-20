@@ -1,10 +1,10 @@
 """Dopisuje nowe filmy z kanałów RSS YouTube trzech kanałów Krótko.
 
-Działa w GitHub Actions co godzinę i lokalnie. Nie nadpisuje danych, które
+Działa w GitHub Actions i lokalnie. Nie nadpisuje danych, które
 dopisał pełny przebieg lokalny (pelne.py), tylko dodaje filmy, których jeszcze nie ma,
 i odświeża tytuł, opis i datę aktualizacji.
 """
-import io, sys, time, urllib.request, xml.etree.ElementTree as ET
+import io, re, sys, time, urllib.request, xml.etree.ElementTree as ET
 from wspolne import *
 
 NS = {'a': 'http://www.w3.org/2005/Atom', 'yt': 'http://www.youtube.com/xml/schemas/2015',
@@ -74,17 +74,29 @@ def main():
         b = pobierz(f"https://www.youtube.com/feeds/videos.xml?channel_id={k['kanal']}")
         if not b:
             continue
-        root = ET.fromstring(b)
+        try:
+            root = ET.fromstring(b)
+        except ET.ParseError:
+            print('niepełny kanał RSS', dzial, file=sys.stderr)
+            continue
         for e in root.findall('a:entry', NS):
-            id = e.find('yt:videoId', NS).text
-            tytul = e.find('a:title', NS).text or ''
-            link = e.find('a:link', NS).get('href', '')
-            grupa = e.find('media:group', NS)
-            opis = grupa.find('media:description', NS).text or ''
-            data = e.find('a:published', NS).text
-            stat = grupa.find('media:community/media:statistics', NS)
-            wysw = int(stat.get('views', 0)) if stat is not None else 0
+            id = e.findtext('yt:videoId', '', NS)
+            tytul = e.findtext('a:title', '', NS).strip()
+            data = e.findtext('a:published', '', NS)
+            if not re.fullmatch(r'[-_a-zA-Z0-9]{11}', id) or not tytul or not data_publikacji(data):
+                print('pomijam niepełny wpis lub przyszłą premierę', dzial, id, file=sys.stderr)
+                continue
             d = filmy.get(id)
+            if d and (d.get('ukryty') or d.get('zastapiony_przez')):
+                continue
+            link = e.find('a:link', NS)
+            link = link.get('href', '') if link is not None else ''
+            opis = e.findtext('media:group/media:description', None, NS)
+            if opis is None:
+                opis = (d or {}).get('opis', '')
+            stat = e.find('media:group/media:community/media:statistics', NS)
+            views = stat.get('views', '') if stat is not None else ''
+            wysw = int(views) if views.isdecimal() else 0
             if d is None:
                 if zapowiedz(id):
                     print('premiera, pomijam', id, tytul)
@@ -95,7 +107,9 @@ def main():
                 nowe += 1
                 print('nowy', dzial, d['typ'], id, tytul)
             else:
-                if d.get('tytul') == tytul and d.get('opis') == opis:
+                if not data_publikacji(d.get('data')):
+                    d['data'] = data
+                elif d.get('tytul') == tytul and d.get('opis') == opis:
                     continue
                 d['tytul'], d['opis'] = tytul, opis
                 d['wyswietlenia'] = max(wysw, d.get('wyswietlenia', 0))
