@@ -1,0 +1,13 @@
+Krótko Sans. Lokalne odmiany Manrope dla serwisu krotko.co
+
+Copyright 2019 The Manrope Project Authors (https://github.com/googlefonts/manrope)
+
+Pliki krotko-latin-*.woff2 oraz krotko-latin-ext-*.woff2 powstały z dołączonych
+do projektu plików Manrope 4.505. Narzędziem fontTools utrwalono wartości
+osi wght 500, 650 i 800 oraz nadano rodzinie lokalną nazwę Krótko Sans.
+Rysunki liter i zakresy znaków pochodzą z oryginalnego fontu.
+Plik krotko-karty-800.ttf łączy sekcje latin i latin-ext odmiany 800
+na potrzeby składu kart udostępniania w czasie budowy strony.
+
+Odmiany są dystrybuowane na warunkach SIL Open Font License 1.1.
+Pełna treść licencji jest w tym katalogu w pliku manrope-LICENSE.txt.
