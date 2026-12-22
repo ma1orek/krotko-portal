@@ -1,0 +1,13 @@
+{
+ "data": "2026-12-22T18:50:24+00:00",
+ "dzial": "fakty",
+ "id": "4hxS7RV_qB0",
+ "jezyk": "pl",
+ "miniatura": true,
+ "opis": "Krajowa Izba Rozliczeniowa (KIR) poinformowała, że 15.12.2026 doszło do ataku hakerskiego na fragment jej serwisu sprzedażowego, który obsługuje wnioski o odnowienie online certyfikatów na karcie. Naruszono poufność danych części klientów. Media opisały sprawę 22.12.2026.\n\nJakie dane: mogą to być między innymi imię i nazwisko, adres e-mail, numer PESEL, rodzaj, seria i numer dokumentu tożsamości oraz numer karty certyfikatu. Nie wszystkie kategorie dotyczą każdej osoby. Liczby poszkodowanych KIR w komunikacie nie podaje.\n\nCo według KIR jest bezpieczne: certyfikatów nie przejęto, nie trzeba ich unieważniać ani wymieniać, incydent nie dotyczył podpisu mobilnego ani innych usług KIR. Monitoring nie wykazał dotychczas wykorzystania ani publicznego ujawnienia danych. Sprawę zgłoszono Prezesowi UODO, KIR współpracuje z CERT Polska i KNF, a osoby, których dane mogły zostać naruszone, informuje indywidualnie.\n\nCo zrobić (zalecenia KIR):\n1. Zaloguj się na konto w serwisie elektronicznypodpis.pl i sprawdź zakładkę Zamówienia.\n2. Zastrzeż PESEL: gov.pl, aplikacja mObywatel albo urząd gminy.\n3. Uważaj na podejrzane telefony, wiadomości i linki, także takie, które powołują się na KIR albo bank.\n\nŹródła (22.12.2026): https://www.kir.pl/o-kir/informacja-o-incydencie; https://www.rmf24.pl/fakty/ekonomia/news-cyberatak-na-krajowa-izbe-rozliczeniowa-naruszenie-poufnosci,nIdn,1031444; https://wiadomosci.onet.pl/kraj/cyberatak-na-krajowa-izbe-rozliczeniowa-wyciekly-dane-czesci-klientow/zxhm2hq\n\n#PESEL #cyberatak #KIR #FaktyKrótko #shorts",
+ "slug": "wyciek-danych-z-kir-pesel-i-numery-dokumentow-sprawdz-czy-twoje-tez",
+ "typ": "rolka",
+ "tytul": "Wyciek danych z KIR: PESEL i numery dokumentów. Sprawdź, czy twoje też",
+ "wyswietlenia": 0,
+ "zrodlo": "rss"
+}
