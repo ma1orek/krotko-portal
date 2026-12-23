@@ -1,13 +1,16 @@
 {
+ "czas": 35,
  "data": "2026-12-20T17:15:02+00:00",
  "dzial": "fakty",
  "id": "BPlwOAF-tos",
  "jezyk": "pl",
  "miniatura": true,
  "opis": "Art. 5 § 1 k.p.k.: oskarżonego uważa się za niewinnego, dopóki wina nie zostanie stwierdzona prawomocnym wyrokiem. Wyrok z Torunia z 28.01.2026 był nieprawomocny, a według mediów sąd drugiej instancji go uchylił i umorzył postępowanie. Prawomocnego wyroku skazującego w tej sprawie więc nie ma.\n\nŹródła: Kodeks postępowania karnego, Dz.U. 2025 poz. 46: https://api.sejm.gov.pl/eli/acts/DU/2025/46/text.pdf ; zero.pl, 16.12.2026\n\nCały film: https://youtu.be/urBts9e7Vpw\n\n#Owsiak #Stanowski #FaktyKrótko #shorts",
+ "pelne": true,
  "slug": "czy-w-sprawie-z-torunia-jest-prawomocny-wyrok-art-5-k-p-k",
  "typ": "rolka",
  "tytul": "Czy w sprawie z Torunia jest prawomocny wyrok? Art. 5 k.p.k.",
- "wyswietlenia": 0,
+ "ukryty": false,
+ "wyswietlenia": 5,
  "zrodlo": "rss"
 }
