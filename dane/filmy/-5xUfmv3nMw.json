@@ -1,0 +1,13 @@
+{
+ "data": "2026-12-26T17:58:10+00:00",
+ "dzial": "nauka",
+ "id": "-5xUfmv3nMw",
+ "jezyk": "pl",
+ "miniatura": true,
+ "opis": "Dwa łącza mają identyczną średnią. Na jednym w środku gry trafiasz na 420 ms. Jak to możliwe?\n\nElon Musk w 2021 roku mówił o oczekiwanym opóźnieniu poniżej 20 ms. W materiale technicznym SpaceX jako cel wskazuje stabilną medianę 20 ms. Czy mediana i średnia mogą dać różne wyniki dla tej samej serii?\n\nNasz przykład obejmuje 100 odpowiedzi. Przy 99 wynikach po 20 ms i jednym 420 ms oba środkowe wyniki dają 20 ms. Średnia wynosi (99 × 20 + 420) ÷ 100 = 24 ms. To ilustracja rachunku. Na tej podstawie nie można ocenić, czy operator zrealizował swój cel.\n\nKtóre łącze wybierasz do gry? Subskrybuj Naukę Krótko.\n\nŹródła\nElon Musk, MWC Barcelona, 29 czerwca 2021, fragment wystąpienia za CNET Highlights od 6 min 39 s\nhttps://www.youtube.com/watch?v=RcnVTgrgThE&t=399s\nSpaceX, Improving Starlink’s Latency, strona 1\nhttps://starlink.com/public-files/StarlinkLatency.pdf\n\nZdjęcie na okładce pochodzi z materiału U.S. Air Force 190416-F-ZZ999-006, domena publiczna. Tło okładki powstało z pomocą AI. Ujęcia ilustracyjne z Mixkit 2965 i 43526 oraz DVIDS 806784, Tech. Sgt. Peter Thompson. Animacje 3D i obliczenia przygotowała redakcja Nauka Krótko. Komentarz czyta głos syntetyczny. Wypowiedź Muska pochodzi z nagrania kongresu.\n\n#Starlink #Ping #NaukaKrótko #Shorts",
+ "slug": "starlink-musk-mowil-o-zejsciu-ponizej-20-ms-skad-24-ms",
+ "typ": "rolka",
+ "tytul": "Starlink. Musk mówił o zejściu poniżej 20 ms. Skąd 24 ms?",
+ "wyswietlenia": 630,
+ "zrodlo": "rss"
+}
