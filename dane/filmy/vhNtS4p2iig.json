@@ -1,0 +1,13 @@
+{
+ "data": "2026-12-28T10:45:02+00:00",
+ "dzial": "fakty",
+ "id": "vhNtS4p2iig",
+ "jezyk": "pl",
+ "miniatura": true,
+ "opis": "Cztery możliwe powody, dla których jeden telefon dostaje Alert RCB, a drugi nie. Według zasad Rządowego Centrum Bezpieczeństwa. Stan na 27 grudnia 2026.\n\n1. Powiat. To najmniejszy obszar, na który RCB może wysłać alert. Przykład z 26 grudnia: ostrzeżenie dla części Lubelskiego poszło o 21:12, a dla części Podkarpackiego o 21:25.\n2. Maszt. Decyduje to, czy telefon jest w zasięgu stacji bazowej położonej na terenie objętym zagrożeniem. Że przy granicy powiatów dwa telefony mogą trafić na różne stacje, to nasz wniosek z tej zasady.\n3. Przerwana wysyłka. 5 września 2026 zagrożenie ustało w trakcie wysyłania i RCB podało, że alert „mógł dotrzeć tylko do części osób”.\n4. Telefon wyłączony albo bez zasięgu. SMS może przyjść później albo wcale.\n\nSama wysyłka też trwa. W 2019 roku RCB pisało, że przy dużym obszarze może to być nawet 2-3 godziny.\n\nGdy sąsiad dostał alert, a Ty nie: najpierw zrób to, co każe jego alert. Jeśli każe znaleźć bezpieczne miejsce, idź tam od razu. Dopiero potem sprawdź stronę RCB: https://www.gov.pl/web/rcb\n\nZapisywać się nie trzeba, alert jest bezpłatny.\n\nŹródła:\nRCB, pytania i odpowiedzi: https://www.gov.pl/web/rcb/alert-rcb---najwazniejsze-pytania-i-odpowiedzi\nRCB, alerty z 26 grudnia: https://www.gov.pl/web/rcb/alert-rcb---zagrozenie-atakiem-z-powietrza-2612\nRCB, „Alert RCB ma rok” (o czasie wysyłki i telefonach poza zasięgiem, 2019): https://archiwum.rcb.gov.pl/alert-rcb-ma-rok/\nKomunikat RCB z 5 września za PAP: https://dlapilota.pl/wiadomosci/rcb-odwolalo-alerty-dla-woj-lubelskiego-i-podkarpackiego-w-zw-z-atakami-powietrznymi\nDefence24, 5 września: https://defence24.pl/wojna-na-ukrainie-raport-specjalny-defence24/atak-rosji-na-ukraine-alert-rcb-dla-polakow-przy-granicy\nXYZ, rozmowa z RCB: https://xyz.pl/tak-dziala-alert-rcb-kto-decyduje-ze-zobaczysz-go-w-swoim-smartfonie/\n\nTreść alertu na ekranie telefonu to prawdziwy SMS z 26 grudnia, godz. 21:12, pokazany jako przykład. To nie jest nowe ostrzeżenie.\nAnimacje własne. Granice powiatów: GUGiK, Państwowy Rejestr Granic. Nagranie: Engin Akyurt, Pexels. Komentarz czyta głos syntetyczny.",
+ "slug": "dlaczego-sasiad-dostal-alert-rcb-a-ja-nie",
+ "typ": "rolka",
+ "tytul": "Dlaczego sąsiad dostał Alert RCB, a ja nie?",
+ "wyswietlenia": 179,
+ "zrodlo": "rss"
+}
