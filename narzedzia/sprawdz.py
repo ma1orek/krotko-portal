@@ -109,7 +109,7 @@ def kontrola():
             target = href[len(ADRES):]
         else:
             p = urlsplit(href)
-            test(p.scheme in ('https', 'http') and p.netloc, f'Schemat lub prefiks {href}', path)
+            test((p.scheme in ('https', 'http') and p.netloc) or href in ('mailto:kontakt@krotko.co', 'mailto:contact@merarobotics.com'), f'Schemat lub prefiks {href}', path)
             test(tag in ('iframe', 'a') and not (plakat and tag != 'a'), f'Obcy zasób {tag} {href}', path)
             ile['zewnetrzne'] += 1
             return

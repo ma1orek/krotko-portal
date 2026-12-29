@@ -119,6 +119,7 @@ def stopka():
 <a href="{esc(u('/artykuly/'))}">Artykuły</a><a href="{esc(u('/zapisane/'))}">Zapisane</a></nav>
 <ul>{kanaly}</ul></div>
 <div class="foot-fine"><a href="{esc(u('/o-nas/'))}">O redakcji</a>
+<a href="mailto:kontakt@krotko.co">kontakt@krotko.co</a>
 <a href="{esc(u('/prywatnosc/'))}">Prywatność</a>
 <a href="{esc(u('/rss.xml'))}">{ik('rss')} RSS</a><a href="{esc(u('/sitemap.xml'))}">Mapa strony</a>
 <a href="#tresc">Na górę {ik('dalej')}</a></div>

@@ -433,8 +433,9 @@ Pod filmami i artykułami podajemy odnośniki do materiałów, które pozwalają
 <p>Tekst przy filmie powstaje z opisu i zapisu tego filmu. Nie dopisujemy faktów, których nie ma w filmie albo w podanych źródłach.</p>
 <p>W przygotowaniu tekstów, lektora, wizualizacji oraz montażu wykorzystujemy narzędzia sztucznej inteligencji.
 Głos lektora jest syntetyczny. Zdjęcia archiwalne mają opisane pochodzenie.</p>
-<h2>Jak zgłosić poprawkę?</h2>
-<p>Napisz komentarz pod filmem na YouTube. Podaj tytuł, fragment i źródło, które warto sprawdzić. Przy istotnej zmianie dodamy informację o poprawce.</p>
+<h2 id="kontakt">Kontakt i sprostowania</h2>
+<p>Coś się nie zgadza, film Cię dotyczy albo masz uwagi? Napisz: <a href="mailto:kontakt@krotko.co">kontakt@krotko.co</a>.</p>
+<p>Podaj tytuł filmu, minutę i źródło, które warto sprawdzić. Możesz też napisać komentarz pod filmem na YouTube. Przy istotnej zmianie dodamy informację o poprawce.</p>
 <h2 id="ilustracje">Ilustracje i zdjęcia</h2>
 <p>Na okładkach wykorzystujemy także kadry i miniatury naszych filmów z YouTube. Część ilustracji w nagłówkach i na kartach pokazujemy w innym kadrze.</p></div>
 <ul class="credits">{obrazy}</ul></article>{kanaly(filmy)}</div>'''
